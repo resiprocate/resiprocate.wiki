@@ -1,24 +1,41 @@
 Note:  If you would like to add you Company to this page and you don't currently have wiki edit capabilities, then please contact Scott Godin:  < s g o d i n  a t  s i p s p e c t r u m  d o t  c o m >
 
-<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/3VASES.png" width="300"/>  [3VASES](http://www.3vases.com)<br>
-<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Avtec_logo.png" width="300"/>  [Avtec, Inc](http://www.avtecinc.com)<br>
-
-TODO 
-
-{{Logoentry|Image:Bitlynx-logo-small.jpg|[http://www.bitlynx.com Bitlynx Technologies Inc]}}
-{{Logoentry|Image:Cisco.gif|[http://www.cisco.com Cisco]}}
-{{Logoentry|Image:CTTLogoSmall.PNG|[http://www.computer-talk.com ComputerTalk]}}
-{{Logoentry|Image:CounterPathLogo.gif|[http://www.counterpath.com CounterPath (formerly Xten Networks)]}}
-{{Logoentry|Image:daviko-logo.png|[http://daviko.com daviko]}}
-{{Logoentry|Image:EstacadoLogoSmall.png|[http://www.estacado.net Estacado Systems]}}
-{{Logoentry|Image:Gamma-Logo.png|[http://www.gamma.co.uk/ Gamma Telecom]}}
-{{Logoentry|Image:IngenioLogo.gif|[http://www.ingenio.com Ingenio]}}
-{{Logoentry|Image:LifeSizeLogo.png|[http://www.lifesize.com LifeSize]}}
-{{Logoentry|Image:Logitech_Logo.jpg|[http://www.logitech.com Logitech]}}
-{{Logoentry|Image:PortSIPLogo.png|[http://www.portsip.com PortSIP]}}
-{{Logoentry|Image:Route5060.jpg|[http://www.route5060.com Route5060, Inc]}}
-{{Logoentry|Image:SIPeeriorLogo.gif|[http://www.SIPeerior.com SIPeerior Technologies]}}
-{{Logoentry|Image:SIPSpectrumLogo.gif|[http://www.sipspectrum.com SIP Spectrum, Inc.]}}
-{{Logoentry|Image:Header_telio_telecom.gif|[http://www.telio.no Telio Telecom]}}
-{{Logoentry|Image:Terasens_logo.gif|[http://www.terasens.com TERASENS GmbH]}}
-{{Logoentry|Image:YODIALnegro.png|[http://www.yodial.com YODIAL]}}
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/3VASES.png" width="300"/>  [3VASES](http://www.3vases.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Avtec_logo.png" width="300"/>  [Avtec, Inc](http://www.avtecinc.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Bitlynx-logo-small.jpg" width="300"/>  [Bitlynx Technologies Inc](http://www.bitlynx.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Cisco.gif" width="300"/>  [Cisco](http://www.cisco.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/CTTLogoSmall.png" width="300"/>  [ComputerTalk](http://www.computer-talk.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/CounterPathLogo.gif" width="300"/>  [CounterPath](http://www.counterpath.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Daviko-logo.png" width="300"/>  [daviko](http://daviko.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/EstacadoLogoSmall.png" width="300"/>  [Estacado Systems](http://www.estacado.net)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Gamma-Logo.png" width="300"/>  [Gamma Telecom](http://www.gamma.co.uk)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/IngenioLogo.gif" width="300"/>  [Ingenio](http://www.ingenio.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/LifeSizeLogo.png" width="300"/>  [LifeSize](http://www.lifesize.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Logitech_Logo.jpg" width="300"/>  [Logitech](http://www.logitech.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/PortSIPLogo.png" width="300"/>  [PortSIP](http://www.portsip.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Route5060.jpg" width="300"/>  [Route5060, Inc](http://www.route5060.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/SIPeeriorLogo.gif" width="300"/>  [SIPeerior Technologies](http://www.SIPeerior.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/SIPSpectrumLogo.gif" width="300"/>  [SIP Spectrum, Inc.](http://www.sipspectrum.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Header_telio_telecom.gif" width="300"/>  [Telio Telecom](http://www.telio.no)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Terasens_logo.gif" width="300"/>  [TERASENS GmbH](http://www.terasens.com)
+***
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/YODIALnegro.png" width="300"/>  [YODIAL](http://www.yodial.com)
+***
