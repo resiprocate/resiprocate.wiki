@@ -2,7 +2,7 @@
 == Overview ==
 
 * The use of cookies with SIP over WebSockets is suggested in [http://tools.ietf.org/html/draft-ietf-sipcore-sip-websocket-10#appendix-A.3 draft-ietf-sipcore-sip-websocket appendix A.3]
-* The reSIProcate implementation was completed by [https://github.com/catalinusurelu CÄƒtÄƒlin Constantin UÈ™urelu] as part of [http://danielpocock.com/final-report-gsoc-2013-projects Google Summer of Code 2013]
+* The reSIProcate implementation was completed by [https://github.com/catalinusurelu Catalin Constantin Usurelu] as part of [http://danielpocock.com/final-report-gsoc-2013-projects Google Summer of Code 2013]
 * Cookies only work if the web site and SIP proxy WebSocket server address have the same domain or a common domain suffix.  As of reSIProcate v1.10.0, the WebSocket authentication can be performed by adding parameters to the WebSocket server URL instead of sending them as cookies.  This makes it possible to use WebSocket authentication across different domains.
 
 == Transport level ==
