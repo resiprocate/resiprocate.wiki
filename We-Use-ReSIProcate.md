@@ -1,7 +1,7 @@
 Note:  If you would like to add you Company to this page and you don't currently have wiki edit capabilities, then please contact Scott Godin:  < s g o d i n  a t  s i p s p e c t r u m  d o t  c o m >
 
-* ![](3VASES.png)[3VASES](http://www.3vases.com)
-* ![](Avtec_logo.png)[Avtec, Inc](http://www.avtecinc.com)
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/3VASES.png" width="300"/>  [3VASES](http://www.3vases.com)<br>
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Avtec_logo.png" width="300"/>  [Avtec, Inc](http://www.avtecinc.com)<br>
 
 TODO 
 
