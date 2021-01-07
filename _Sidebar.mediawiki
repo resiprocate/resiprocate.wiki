@@ -1,0 +1,16 @@
+* navigation
+** http://www.resiprocate.org/files/pub/reSIProcate/releases|Downloads
+** http://www.resiprocate.org/Faq|FAQ
+** https://list.resiprocate.org/|Mailing Lists
+** https://www.resiprocate.org/bugzilla/|Bug Database
+* Developers
+** https://www.resiprocate.org/DeveloperQuickstart|Developer Quickstart
+** https://github.com/resiprocate/resiprocate|Code Browser
+** http://svn.resiprocate.org/dox/|API Docs
+** https://travis-ci.org/resiprocate/resiprocate|Travis-CI status
+* Packages
+** https://tracker.debian.org/resiprocate|Debian
+** https://apps.fedoraproject.org/packages/resiprocate|Fedora
+** https://launchpad.net/ubuntu/+source/resiprocate|Ubuntu
+* Community
+** http://planet.sip5060.net|Planet SIP5060.net
