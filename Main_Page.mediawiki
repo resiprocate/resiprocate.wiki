@@ -1,12 +1,6 @@
-<div 
-style="text-align: center; margins: 1em; font-size: 3em; color: #444; border-bottom: 0.15em solid #ccc; background: #eee;"
->
 Welcome to reSIProcate.org
-</div>
-<hr/>
-<!-- less grody, but could use just a div class and then a real css support wherever css lives in mediawiki -->
 
-{{TOCright}}
+<hr/>
 
 This is the home of the reSIProcate projects.
 
@@ -27,10 +21,7 @@ few related protocols.
 
 ==News==
 
-{|
-! width="60%" style="border:1px solid blue;"|Announcements !! width="40%" style="border:1px solid green;"|Checkins
-|- style="vertical-align:top;"
-| style="padding-left:60px;text-indent:-60px;"|Add your company's logo to the [[We Use ReSIProcate]] page.
+Add your company's logo to the [[We Use ReSIProcate]] page.
 
 2020-11-10 - '''reSIProcate 1.13 coming soon'''.  To preview, please checkout GitHub master branch. This includes VS2019 support and modernizing some uses of C++ and will require changes to your applications, see this [http://www.sipspectrum.com/blog/updating-applications-to-resip-113 blog post] for guidance.
 
@@ -76,8 +67,6 @@ few related protocols.
 
 [[older news|more...]]
 
-|| <rss max=4 highlight="Revision" max="5" item-max-length="200" >https://planet.sip5060.net/resiprocate/github/rss20.xml</rss>
-|}
 
 ==Overviews of the Projects==
 [[Resip Overview|The reSIProcate SIP stack]]
