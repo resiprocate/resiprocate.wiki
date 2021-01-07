@@ -1,4 +1,4 @@
-* navigation
+* Navigation
 ** [http://www.resiprocate.org/files/pub/reSIProcate/releases Downloads]
 ** [http://www.resiprocate.org/Faq FAQ]
 ** [https://list.resiprocate.org/ Mailing Lists]
