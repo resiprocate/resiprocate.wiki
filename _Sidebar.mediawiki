@@ -10,7 +10,7 @@
 ** [https://travis-ci.org/resiprocate/resiprocate Travis-CI status]
 * Packages
 ** [https://tracker.debian.org/resiprocate Debian]
-** [https://apps.fedoraproject.org/packages/resiprocate Fedora]
+** [https://src.fedoraproject.org/rpms/resiprocate Fedora]
 ** [https://launchpad.net/ubuntu/+source/resiprocate Ubuntu]
 * Community
 ** [http://planet.sip5060.net Planet SIP5060.net]
