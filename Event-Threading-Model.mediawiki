@@ -20,7 +20,7 @@ The threading model in the stack requires the application to build an FdSet and 
 ** ask the Transports to send/receive and accept new connections
 ** give the dns provider / cache cycles
 ** process App and Transaction Timers
-** handle all outstanding events affecting [[TransactionState]]
+** handle all outstanding events affecting Transaction State
 ** handle TU shutdown related events
 
 
