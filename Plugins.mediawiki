@@ -1,5 +1,5 @@
 
-Plugins are supported for the [[About_Repro|repro SIP proxy]] component of reSIProcate.
+Plugins are supported for the [[About-Repro|repro SIP proxy]] component of reSIProcate.
 
 There are currently two supported plugin mechanisms:
 
