@@ -42,7 +42,7 @@ For a more complete build, instead of the above configure command you can try:
 
 ==== Windows users ====
 
-* See [[Quick_Windows_Git_Installation]] and then see [[Quick_Windows_Git_Clone_Checkout]]
+* See [[Quick_Windows_Git_Installation]] and then see [[Quick Windows Git Clone Checkout]]
 
 === Becoming a contributor ===
 
