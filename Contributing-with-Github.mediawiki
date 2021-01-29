@@ -2,7 +2,7 @@
 === Install the Git software ===
 
 * Linux and Mac OS: the '''git''' utility is probably already on your system, if not, install it with the package manager ('''apt-get''' on Debian/Ubuntu, '''yum''' on Fedora).  Installing the '''gitk''' GUI is also useful for exploring repositories.
-* Windows: see the instructions [[Quick_Windows_Git_Installation]]
+* Windows: see the instructions [[Quick Windows Git Installation]]
 
 === Set up your Git config ===
 

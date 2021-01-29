@@ -1,5 +1,5 @@
 * Navigation
-** [[Main_Page|Home]]
+** [[Main-Page|Home]]
 ** [http://www.resiprocate.org/files/pub/reSIProcate/releases Downloads]
 ** [[Faq|FAQ]]
 ** [https://list.resiprocate.org/ Mailing Lists]
