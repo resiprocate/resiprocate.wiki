@@ -1,11 +1,11 @@
 * Navigation
+** [[Main_Page|Home]]
 ** [http://www.resiprocate.org/files/pub/reSIProcate/releases Downloads]
-** [http://www.resiprocate.org/Faq FAQ]
+** [[Faq|FAQ]]
 ** [https://list.resiprocate.org/ Mailing Lists]
 ** [https://www.resiprocate.org/bugzilla/ Bug Database]
 * Developers
-** [https://www.resiprocate.org/DeveloperQuickstart Developer Quickstart]
-** [https://github.com/resiprocate/resiprocate Code Browser]
+** [[DeveloperQuickstart|Developer Quickstart]]
 ** [http://svn.resiprocate.org/dox/ API Docs]
 ** [https://travis-ci.org/resiprocate/resiprocate Travis-CI status]
 * Packages
