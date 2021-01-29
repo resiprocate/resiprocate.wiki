@@ -1,0 +1,61 @@
+2016-03-18 - Major server upgrade, expect downtime.  Will update here when the upgrade is 100% complete. 
+
+2013-12-09 - '''Please test''' the latest upcoming '''v1.9.0 beta''' (including WebRTC support) from [https://www.resiprocate.org/files/pub/reSIProcate/preview/ the preview directory] and give feedback on the mailing lists.  See [[ReSIProcate_1.9_Release|the v1.9.0 release page (draft)]] for details of new features, including WebSocket/WebRTC, DSO, Python, PRACK and more.
+
+2013-08-05 - '''The reSIProcate 1.8.12 release is now available!''' - see the [[reSIProcate 1.8 Release|release page]] for details.
+
+2013-05-27 - '''The reSIProcate 1.8.8 release is now available!''' - see the [[reSIProcate 1.8 Release|release page]] for details.
+
+2013-04-05 - '''The reSIProcate 1.8.7 release is now available!''' - see the [[reSIProcate 1.8 Release|release page]] for details.
+
+2013-01-09 - '''The reSIProcate 1.8.6 release is now available!''' - see the [[reSIProcate 1.8 Release|release page]] for details.
+
+2012-07-16 - '''The reSIProcate 1.8 release is now available!''' - see the [[reSIProcate 1.8 Release|release page]] for details.
+
+2012-06-19 - reSIProcate 1.8 release is in the works.  All development is completed and a public release candidate will be available soon.  For a preview of the changes to come check out the [https://svn.resiprocate.org/rep/resiprocate/branches/resiprocate-1.8/ChangeLog change log].  
+
+2011-07-24 - All reSIProcate services have been relocated to a new server.  There will likely be a little more fall-out, so please notify us ASAP if you see anything strange or not working correctly.
+
+2011-05-17 - '''The reSIProcate 1.7 release is now available!''' - see the [[reSIProcate 1.7 Release|release page]] for details.
+
+2011-03-16 - Website maintenance completed, please mail if there are any lingering problems.
+
+2009-12-23 - '''The reSIProcate 1.6 release is now available!''' - see the [[reSIProcate 1.6 Release|release page]] for details.
+
+2009-06-19- '''The reSIProcate 1.5 release is now available!''' - see the [[reSIProcate 1.5 Release|release page]] for details.
+
+2009-02-18 - There will be an all-community [[Chat]] on Tuesday, Feb 24 at 1900Z (that's 2pm US Eastern). Please join us in the "devel" room.
+
+2008-11-12 - '''The reSIProcate 1.4.1 release is now available!''' - see the [[reSIProcate 1.4.1 Release|release page]] for details.
+
+2008-10-24 - '''The reSIProcate 1.4 release is now available!''' - see the [[reSIProcate 1.4 Release|release page]] for details.
+
+2008-07-16 - '''Announcing the new recon conversation manager project!''' - see the [[recon Overview|overview page]] for details.
+
+2008-07-16 - '''Announcing the new reTurn STUN/TURN project!''' - see the [[reTurn Overview|overview page]] for details.
+
+14-Jul-2008 - '''The reSIProcate 1.3.4 release is now available!''' - see the [[reSIProcate 1.3.4 Release|release page]] for details.
+
+03-Jul-2008 - '''The reSIProcate 1.3.3 release is now available!''' - see the [[reSIProcate 1.3.3 Release|release page]] for details.
+
+11-Jun-2008 - '''The reSIProcate 1.3.2 release is now available!''' - see the [[reSIProcate 1.3.2 Release|release page]] for details.
+
+22-Apr-2008 - '''The reSIProcate 1.3.1 release is now available!''' - see the [[reSIProcate 1.3.1 Release|release page]] for details.
+
+07-Apr-2008 - '''The reSIProcate 1.3 release is now available!''' - see the [[reSIProcate 1.3 Release|release page]] for details.
+
+28-Mar-2008 - '''reSIProcate 1.3 release candidate 1 is now available!''' - see the [[reSIProcate 1.3 Release|release page]] for details.
+
+11-Jan-2008 - '''The reSIProcate 1.2.3 release is now available!''' - see the [[reSIProcate 1.2.3 Release|release page]] for details.
+
+03-Dec-2007 - '''The reSIProcate 1.2.2 release is now available!''' - see the [[reSIProcate 1.2.2 Release|release page]] for details.
+
+<del> 26-Nov-2007 - '''The reSIProcate 1.2.1 release is now available!''' - see the [[reSIProcate 1.2.1 Release|release page]] for details. </del> This release has been removed.
+
+23-Oct-2007 - '''The reSIProcate 1.2 release is now available!''' - see the [[reSIProcate 1.2 Release|release page]] for details.
+
+08-Oct-2007 - '''reSIProcate 1.2 release candidate 1 is now available!''' - see the [[reSIProcate 1.2 Release|release page]] for details.
+
+11-May-2007 - Add your company's logo to the [[We Use ReSIProcate]] page.
+
+30-Mar-2007 - '''The reSIProcate 1.1 release is now available!''' - see the [[reSIProcate 1.1 Release|release page]] for details.

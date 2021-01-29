@@ -1,0 +1,30 @@
+==Introduction==
+The ReSIProcate project consists of a stack and a collection of applications. The ReSIProcate stack is currently used in several commercial products and is considered very stable. ReSIProcate is ideally suited to individuals or companies that are implementing one of the following SIP applications:
+
+* Phones (for example, embedded)
+* Softphones (any platform)
+* Gateways
+* Proxies
+* B2BUAs
+* Instant Messaging/Presence Servers or Clients
+
+For more information:
+* A basic introduction to ReSIProcate (some info is dated): [[media:ReSIProcate-Intro_(TMC_VoIP).ppt|Powerpoint presentation (PPT)]] / [[media:ReSIProcate-Intro_(TMC_VoIP).pdf|PDF]]
+* [[ReSIProcate Current Features]]
+* [[Release Statistics and Contributors|Some (aging) interesting statistics]]
+
+== Mailing List ==
+
+You can browse the mailling list archives and subscibe from the [http://list.resiprocate.org/mailman/listinfo/resiprocate-devel mailman interface page] to the list.
+
+== Working with ReSIProcate Code ==
+* Browse the [https://svn.resiprocate.org/viewsvn code]
+* Browse the [http://www.estacado.net/resip-dox/ code's internal documentation]
+* Start your own working copy. [[Quick Subversion Checkout and Compilation HOWTO]]
+* Study the example code found in rutil/test and resip/stack/test.
+* [[Design and Implementation]]
+* [[Using reSIProcate]]
+* [[Extending the stack]]
+* [[Advanced topics]]
+* [[Planning pages]]
+* [[Faq|FAQ]]
