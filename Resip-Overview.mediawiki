@@ -11,16 +11,13 @@ The ReSIProcate project consists of a stack and a collection of applications. Th
 For more information:
 * A basic introduction to ReSIProcate (some info is dated): [https://github.com/resiprocate/resiprocate/wiki/docs/ReSIProcate-Intro_(TMC_VoIP).ppt Powerpoint presentation (PPT)] / [https://github.com/resiprocate/resiprocate/wiki/docs/ReSIProcate-Intro_(TMC_VoIP).pdf PDF]
 * [[ReSIProcate Current Features]]
-* [[Release Statistics and Contributors|Some (aging) interesting statistics]]
 
 == Mailing List ==
 
 You can browse the mailling list archives and subscibe from the [http://list.resiprocate.org/mailman/listinfo/resiprocate-devel mailman interface page] to the list.
 
 == Working with ReSIProcate Code ==
-* Browse the [https://svn.resiprocate.org/viewsvn code]
-* Browse the [http://www.estacado.net/resip-dox/ code's internal documentation]
-* Start your own working copy. [[Quick Subversion Checkout and Compilation HOWTO]]
+* Start your own working copy. [[DeveloperQuickstart]]
 * Study the example code found in rutil/test and resip/stack/test.
 * [[Design and Implementation]]
 * [[Using reSIProcate]]
