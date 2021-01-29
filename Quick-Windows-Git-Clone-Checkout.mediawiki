@@ -35,9 +35,9 @@
 
 * Use the context menu to access Git functions:
 
-[[Image:Get-clone-28.png]]
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/Git-setup/Get-clone-28.png"/>
 
 * Notice how the browser can easily show all activity on a file on all branches in chronological order?
 * Browsing the file in other branches is lightning fast because everything is cached locally by the "Clone" operation
 
-[[Image:Get-clone-29.png]]
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/Git-setup/Get-clone-29.png"/>
