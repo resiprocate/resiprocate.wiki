@@ -9,7 +9,7 @@ The project is dedicated to maintaining a complete, correct, and commercially us
 few related protocols.
 
 ==Why choose reSIProcate==
-* Extensive range of transports: UDP, TCP, TLS, DTLS and now [[WebRTC_and_SIP_Over_WebSockets|WebSockets (WS/WSS) for WebRTC]]
+* Extensive range of transports: UDP, TCP, TLS, DTLS and now [[WebRTC-and-SIP-Over-WebSockets|WebSockets (WS/WSS) for WebRTC]]
 * Flexibility: use reSIProcate as low-level SIP parsing API, mid-level API for dialog management or high-level API for conversation management/rapidly developing softphones, PBXes and B2BUAs - and [[Plugins|Plugin support using C++ and Python too]]
 * Depth: extensive coverage of many SIP-related RFCs, including features like OUTBOUND, Identity and more
 * Multiple platforms, including Linux, Windows, FreeBSD, Mac OS, Android, iPhone
