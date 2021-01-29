@@ -9,7 +9,7 @@ The ReSIProcate project consists of a stack and a collection of applications. Th
 * Instant Messaging/Presence Servers or Clients
 
 For more information:
-* A basic introduction to ReSIProcate (some info is dated): [[media:ReSIProcate-Intro_(TMC_VoIP).ppt|Powerpoint presentation (PPT)]] / [[media:ReSIProcate-Intro_(TMC_VoIP).pdf|PDF]]
+* A basic introduction to ReSIProcate (some info is dated): [https://github.com/resiprocate/resiprocate/wiki/docs/ReSIProcate-Intro_(TMC_VoIP).ppt Powerpoint presentation (PPT)] / [https://github.com/resiprocate/resiprocate/wiki/docs/ReSIProcate-Intro_(TMC_VoIP).pdf PDF]
 * [[ReSIProcate Current Features]]
 * [[Release Statistics and Contributors|Some (aging) interesting statistics]]
 
