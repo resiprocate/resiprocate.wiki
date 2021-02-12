@@ -1,0 +1,557 @@
+== Introduction ==
+
+The proxy tests are in sip/tfm/sanityTests.cxx
+These tests exercise the SIP stack and the proxy (including the registrar).
+sanityTests are an excellent regression tool for checking the state of the proxy, registrar, and SIP stack. sanityTests should be run regularly and extended with new tests as necessary.
+
+== Cookbook ==
+
+TFM is best understood by example. TFM is a scripting language. Although the language is embedded in C++, the results are ''interpreted''. Remember that nothing happens until ExecuteSequences() is called.
+
+The general form of a TFM test is:
+# provisioning -- setting up the players and data for the test (also known as preconditions)
+# Seq)uence
+## starting action -- cause initial event(s)
+## expectation
+### matching predicates -- matched against the current event
+### timeout -- how long to wait around for an event to match
+### expect action (executed only if the predicates match the event) -- cause new event(s)
+## ... -- more expectations
+## wait time for stray events
+# in general, there can be more than one Sequence -- they are executed in parallel
+# ExecuteSequences()
+
+If events occur that match each of the expectations in order and no expect action triggers a failure and no event occurs that does not match an available expectation, then the test has passed. Otherwise, the test has failed. A test can fail for a variety of reasons:
+# an expectation times out
+# an event does not match the available expectation(s)
+# an event matched an available expectation but the expect action directly triggered a failure
+## failure could have been triggered by an action that examined the event
+## failure could have been triggered by an action that examined other state (also known as a post-condition)
+# an event occurred after the last expectation during the wait for for stray events
+# some predicate or action threw an exception
+
+=== Example ===
+
+==== Anatomy ====
+ void testRegisterBasic()
+ {
+    WarningLog(<<"*!testRegisterBasic!*");
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;provisioning
+
+    TestUser jason(Uri("sip:jason@localhost"), "jason", "jason");
+ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sequence and first action
+
+    Seq(jason.registerUser(60, jason.getDefaultContacts()),
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;first expectation
+
+        jason.expect(REGISTER/407, from(proxy), 
+                             WaitForResponse, 
+                             jason.digestRespond()),
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;second expectation
+
+        jason.expect(REGISTER/200, from(proxy), 
+                             WaitForResponse, 
+                             jason.noAction()),
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait for stray events
+
+        WaitForEndOfTest);
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start the interpreter
+
+    ExecuteSequences();
+ }
+
+==== Detailed Anatomy ====
+
+test name -- this is a method on a Fixture
+ void testRegisterBasic()
+ {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handy to know what test is running
+    WarningLog(<<"*!testRegisterBasic!*");
+    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create a test user guard for easy cleanup. you might subclass TestUser to provide specific provisioning code for the proxy you are trying to test. 
+    TestUser jason(Uri("sip:jason@localhost"), "jason", "jason");
+
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;define the sequence
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;actions defined on TestSipEndPoint, accessed by TestUser
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attributes accessible from TestSipEndPoint
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+    Seq(jason.registerUser(60, jason.getDefaultContacts()),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expect&nbsp;is&nbsp;defined&nbsp;on&nbsp;TestSipEndPoint
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;event&nbsp;SIP&nbsp;type
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;predicate&nbsp;by&nbsp;operator&nbsp;overload
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;event&nbsp;SIP&nbsp;response&nbsp;code
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;predicate
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+        jason.expect(REGISTER/407, from(proxy), 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constant&nbsp;defined&nbsp;by&nbsp;Fixture
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+                             WaitForResponse, 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expect&nbsp;action&nbsp;is&nbsp;defined&nbsp;on&nbsp;TestSipEndpoint
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+                             jason.digestRespond()),
+        jason.expect(REGISTER/200, from(proxy), 
+                             WaitForResponse, 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expect&nbsp;No-Op&nbsp; action&nbsp;is&nbsp;defined&nbsp;on&nbsp;TestSipEndpoint
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+                             jason.noAction()),
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constant&nbsp;defined&nbsp;by&nbsp;Fixture
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|</tt>
+        WaitForEndOfTest);
+    ExecuteSequences();
+ }
+
+=== REGISTER Example ===
+
+==== Description ====
+# provision a TestUser
+# sequence
+## send a register message
+## expect a digest challenge response (407), send digest authed request
+## expect a 200 OK to the authed REGISTER
+
+==== Code ====
+ void testRegisterBasic()
+ {
+    WarningLog(<<"*!testRegisterBasic!*");
+    
+    TestUser jason(Uri("sip:jason@localhost"), "jason", "jason");
+ 
+    Seq(jason.registerUser(60, jason.getDefaultContacts()),
+        jason.expect(REGISTER/407, from(proxy), 
+                             WaitForResponse, 
+                             jason.digestRespond()),
+        jason.expect(REGISTER/200, from(proxy), 
+                             WaitForResponse, 
+                             jason.noAction()),
+        WaitForEndOfTest);
+    ExecuteSequences();
+ }
+
+==== Time Flow ====
+
+(''italics represent system under test'', <br> '''bold represents sequence execution''',<br> plain type represents framework)
+# provisioning happens immediately (normal C++ code)
+# sequence arguments are evalulated; the return values are descriptions of the actions and expectations
+# initial action is stored
+# expectation stack is created and populated with expectations in order
+# stray events timer value is stored
+# ExecuteSequences
+## '''start action is executed -- REGISTER is sent'''
+## ''REGISTER gets to proxy and runs features etc -- proxy sends back a 407 response''
+## 407 response is delivered to the intepreter as the event
+## available expectations are handed the event
+### only first expectation is available
+### first expectation's predicate is executed against the event
+#### '''is it a REGISTER response? yes!'''
+#### '''is it a 407? yes!'''
+#### '''is it from the proxy (check via)? yes!'''
+#### expectation matches!
+### first expectation's action is executed
+#### '''executes TestUser::DigestRespond::go(event) -- send REGISTER with authentication'''
+## ''REGISTER with auth gets to proxy -- proxy sends back a 200''
+## first expectation is popped from the stack and is no longer available; second expectation becomes available
+## 200 resonse is delivered to the interpreter as the event
+## available expectations are handed the event
+### only second expectation is available
+### second expectation's predicate is executed against the event
+#### '''is it a REGISTER response? yes!'''
+#### '''is it a 200? yes!'''
+#### '''is it from the proxy (check via)? yes!'''
+#### expectation matches!
+#### second expectation's actions are executed
+##### execute no-op -- does nothing
+## second expectation is popped from the stack and is no longer available
+## no further expectations -- start wait for stray events timer
+## wait for stray events timer fires
+## test ends successfully
+
+=== INVITE Example ===
+
+==== Description ====
+This is a two endpoint test. The system under test is the proxy and SIP stack.
+
+# provision a TestUser
+# sequence 1 (this is the usual register sequence for 102)
+## send a register message; store the message
+## expect a digest challenge response (407), send digest authed request
+## expect a 200 OK to the authed REGISTER
+# sequence 2 (the 'real' test)
+# 103 sends an INVITE to 102 (by address of record)
+# 103 expect the digest challenge 407; ACK the 407 and respond to the challenge with auth
+# 102 expects the INVITE (through its registration); rings (send 180), and answers (send 200)
+# 103 expects the 180
+# 103 expects the 200; send the ACK completing the INVITE transaction
+# 102 expects the ACK
+# test ends
+
+==== Code ====
+ void testInviteClientRetransmissionsWithRecovery()
+ {
+    WarningLog(<<"*!testInviteClientRetransmissionsWithRecovery!*");
+    TestUser t102(Uri("sip:102@localhost"), "102", "102");
+    TestUser t103(Uri("sip:103@localhost"), "103", "103");
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;first sequence of test (register the test user)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+    Seq(t102.registerUser(60, t102.getDefaultContacts()),
+        t102.expect(REGISTER/407, from(proxy),
+                             WaitForResponse, t102.digestRespond()),
+        t102.expect(REGISTER/200, from(proxy),
+                             WaitForResponse, t102.noAction()),
+        WaitForEndOfSeq);
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute the above sequence
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+    ExecuteSequences();
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; second sequence of test
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 
+<br>
+    Seq(t103.invite(t102),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optional expectation -- event may or may not occur
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+        optional(t103.expect(INVITE/100, from(proxy),
+                                      WaitFor100, t103.noAction())),
+        t103.expect(INVITE/407, from(proxy),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perform all argument actions in order
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;send ACK to complete INVITE transaction
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+                             WaitForResponse, chain(t103.ack(),
+                                                    t103.digestRespond())),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets up two or more parallel Sub)sequences
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp; one of the Sub)sequences
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp; |&nbsp;&nbsp; single expectation is optional; match before, during, or after other subsequence
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp; |&nbsp;&nbsp; |
+<br>
+        And(Sub(optional(t103.expect(INVITE/100, from(proxy),
+                                              WaitFor100, t103.noAction()))),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;other Sub)seqeuence
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;contact must be the sender (match predicate)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+            Sub(t102.expect(INVITE, contact(t103),
+                                     WaitForCommand, chain(t102.ring(),
+                                                           t102.answer())),
+                t103.expect(INVITE/180, from(t102),
+                                     WaitFor100, t103.noAction()),
+                t103.expect(INVITE/200, contact(t102),
+                                     WaitForResponse, t103.ack()),
+                t102.expect(ACK, from(acct1[ext103]),
+                                     WaitForResponse, t103.noAction()))),
+        WaitForEndOfTest);
+    ExecuteSequences();
+ }
+
+==== Time Flow ====
+
+=== Retransmission Example ===
+
+==== Description ====
+
+This test exercises the SIP stack's handling of a retransmitted request.
+The situtation simulated is where the client failed to receive the first response so it sent the request again. Retransmitting covers loss of both request on the way out or the response on the way back.
+
+# provision a TestUser
+# sequence
+## send a register message; store the message
+## expect a digest challenge response (407), retransmit the original request
+## expect a digest challenge response (407), send digest authed request
+## expect a 200 OK to the authed REGISTER
+
+==== Code ====
+ void testRegisterClientRetransmits()
+ {
+    WarningLog(<<"*!testRegisterClientRetransmits!*");                                                                               
+ 
+    TestUser t102(Uri("sip:102@localhost"), "102", "102");
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;provide storage for message to retransmit during test                                                  
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|                                                                                                  
+<br>
+    boost::shared_ptr<SipMessage> reg;                                                                                               
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remember a message                                                             
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;store the message here                            
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;remember the message produced by this action                                                                                                                 
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|                        
+<br>
+    Seq(save(reg, t102.registerUser(60, t102.getDefaultContacts())),
+        t102.expect(REGISTER/407, from(proxy), WaitForResponse, t102.digestRespond()),
+        t102.expect(REGISTER/200, from(proxy),
+
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; retransmit the remembered message   
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|                          
+<br>
+                                           WaitForResponse, t102.retransmit(reg)),
+        t102.expect(REGISTER/200, from(proxy),
+                                           WaitForResponse, t102.noAction()),
+        WaitForEndOfTest);                                                                                                           
+    ExecuteSequences();                                                                                                              
+ }
+
+==== Time Flow ====
+
+(''italics represent system under test'', <br> '''bold represents sequence execution''',<br> plain type represents framework)
+# provisioning happens immediately (normal C++ code)
+# sequence arguments are evalulated; the return values are descriptions of the actions and expectations
+# initial action is stored
+# expectation stack is created and populated with expectations in order
+# stray events timer value is stored
+# ExecuteSequences
+## '''start action is executed -- REGISTER is sent'''
+## ''REGISTER gets to proxy and runs features etc -- proxy sends back a 407 response''
+## 407 response is delivered to the intepreter as the event
+## available expectations are handed the event
+### only first expectation is available
+### first expectation's predicate is executed against the event
+#### '''is it a REGISTER response? yes!'''
+#### '''is it a 407? yes!'''
+#### '''is it from the proxy (check via)? yes!'''
+#### expectation matches!
+### first expectation's action is executed
+#### '''executes TestSipEndPoint::Retransmit(event) -- retransmit the store message
+## first expectation is popped from the stack and is no longer available; second expectation becomes available
+## ''retransmitted REGISTER gets to the proxy's stack -- stack resends the response''
+## 407 response retransmission is delivered to the intepreter as the event
+## available expectations are handed the event
+## only second expectation is available
+### second expectation's predicate is executed against the event
+#### '''is it a REGISTER response? yes!'''
+#### '''is it a 407? yes!'''
+#### '''is it from the proxy (check via)? yes!'''
+#### expectation matches!
+### second expectation's action is executed
+#### '''executes TestUser::DigestRespond::go(event) -- send REGISTER with authentication'''
+## ''REGISTER with auth gets to proxy -- proxy sends back a 200''
+## second expectation is popped from the stack and is no longer available; second expectation becomes available
+## 200 resonse is delivered to the interpreter as the event
+## available expectations are handed the event
+### only third expectation is available
+### third expectation's predicate is executed against the event
+#### '''is it a REGISTER response? yes!'''
+#### '''is it a 200? yes!'''
+#### '''is it from the proxy (check via)? yes!'''
+#### expectation matches!
+#### third expectation's actions are executed
+##### execute no-op -- does nothing
+## third expectation is popped from the stack and is no longer available
+## no further expectations -- start wait for stray events timer
+## wait for stray events timer fires
+## test ends successfully
+
+=== Branching Example ===
+
+==== Description ====
+
+==== Code ====
+ void testInviteClientRetransmissionsWithRecovery()
+ {
+    WarningLog(<<"*!testInviteClientRetransmissionsWithRecovery!*");
+    TestUser t102(Uri("sip:102@localhost"), "102", "102");
+    TestUser t103(Uri("sip:103@localhost"), "103", "103");
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;first sequence of test (register the test user)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+    Seq(t102.registerUser(60, t102.getDefaultContacts()),
+        t102.expect(REGISTER/407, from(proxy),
+                             WaitForResponse, t102.digestRespond()),
+        t102.expect(REGISTER/200, from(proxy),
+                             WaitForResponse, t102.noAction()),
+        WaitForEndOfSeq);
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;execute the above sequence
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+    ExecuteSequences();
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; second sequence of test
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 
+<br>
+    Seq(t103.invite(ext102),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optional expectation -- event may or may not occur
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+        optional(t103.expect(INVITE/100, from(proxy),
+                                      WaitFor100, t103.noAction())),
+        t103.expect(INVITE/407, from(proxy),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perform all argument actions in order
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+                             WaitForResponse, chain(t103.ack(),
+                                                    t103.digestRespond())),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets up two or more parallel Sub)sequences
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp; one of the Sub)sequences
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp; |&nbsp;&nbsp; single expectation is optional; match before, during, or after other subsequence
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp; |&nbsp;&nbsp; |
+<br>
+        And(Sub(optional(t103.expect(INVITE/100, from(proxy),
+                                              WaitFor100, t103.noAction()))),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;other Sub)seqeuence
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;contact must be the sender (match predicate)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+<br>
+            Sub(t102.expect(INVITE, contact(t103),
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; output argument to InfoLog
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+<br>
+                                     WaitForCommand, t103.note("R1")),
+                t102.expect(INVITE, contact(t103),
+                                     1000, t103.note("R2")),
+                t102.expect(INVITE, contact(t103),
+                                     2000, chain(t103.note("R3"),
+                                                 t102.ring(),
+                                                 t102.answer())),
+                t103.expect(INVITE/180, from(t102),
+                                     WaitFor100, t103.noAction()),
+                t103.expect(INVITE/200, contact(t102),
+                                     WaitForResponse, t103.ack()),
+                t102.expect(ACK, from(t103),
+                                     WaitForResponse, t103.noAction()))),
+        WaitForEndOfTest);
+    ExecuteSequences();
+ }
+
+==== Time Flow ====
+
+== Primitives ==
+
+TFM by itself does not provide concrete actions, expectations, or predicates. Each area of test must supply its own. Concrete types of each of these abtractions are accessed from a derived TestEndPoint type.  The general pattern for a primitive is to create an accessor on a concrete endpoint that creates and returns an instance of the primitive. The primitive is implemented as a memento; the instance holds all of the state it needs to execute. Execution of the primitive is delayed -- the TFM interpreter invokes the function-like interface (either operator() or go method) when appropriate.
+
+In addition, derived Event types are defined for each area of test. Events are critical building blocks for creating tests.
+
+Additional primitives (for example, save) are top level object or functions declared within the scope of a test, rather than as an accessor from a concrete endpoint.
+
+TFM test primitives and events are declared in sip/tfm/TestSipEndpoint.hxx. 
+
+=== Provisioning ===
+
+To be filled in with examples of how to subclass TestUser
+
+=== Sequencing ===
+
+sip/tfm/TestSipEndPoint.hxx declares the concrete sequence primitives and events for TFM tests.
+
+==== Events ====
+
+SipEvent is an abstract Event that wraps a SIP message. All TestSipEndPoint events are SipEvents. 
+SipEvent uses a reference-count pointer to the underlying SIP message for memory management. The SIP message is publically accessible from the SipEvent and is used in predicates and actions.
+
+TestSipEndPoint wraps each incoming SIP message in a SipEvent in TestSipEndPoint::process. process does some dialog and message management and can trigger failures. Typically the SIP event is simply wrapped and passed to the SequenceSet for handling by the sequence interpreter.
+
+==== Actions ====
+===== CloseTransport =====
+
+Accessed with the method closeTransport. This action is for side effect only. It is used to test error conditions around an unexpectedly closed transport.
+
+===== ReInvite =====
+
+(Note: shouldn't this be a MessageAction?)
+Accessed with the reInvite method on TestSipEndPoint. Creates an INVITE message within an existing INVITE dialog. Throws if there is no existing INVITE dialog -- the throw will cause the test to fail.
+
+====== Subscribe ======
+
+(Note: shouldn't this be a MessageAction?)
+Accessed with the subscribe method on TestSipEndPoint. Creates and sends a SUBSCRIBE message.
+There are several interfaces for specifying the request Url (the document of interest).
+
+====== Refer ======
+
+Accessed with the refer and referReplaces methods on TestSipEndPoint.
+
+===== MessageActions =====
+MessageActions are mementos for executable funtions that may be used to start a sequence or may be used in an expectation if the triggering event is not required. The message produced by the message action can be conditioned [[#Message Conditioners]].
+
+===== Invite =====
+
+Accessed with the invite method on TestSipEndPoint. User to create and send an INVITE message.
+There a several interfaces for specifying the request Uri.
+
+===== Request =====
+Accessed with the info method on TestSipEndPoint. Used to create and send an INFO message.
+
+===== RemoveAllRegistrationBindings =====
+
+Accessed with removeRegistrationBindings method on TestUser. Userd to create and send a REGISTER message that unregisters all bindings.
+
+===== Register =====
+
+Accessed with the register method on TestSipEndPoint. Used to create and send a REGISTER message to make a registration binding.
+
+==== Match Predicates ====
+
+All TFM expectations derive from TestSipEndPpoint::SipExpect, which derives from TestEndPoint::ExpectBase.
+The relevant matching method is TestEndPoint::ExpectBase::isMatch, which is abstract.
+
+SipExpect constructors takes two matching predicates:
+
+===== Matcher =====
+A derived Matcher predicate that takes a SipEvent
+
+====== From ======
+
+This predicate memento remembers the TestSipEndPoint it was created from and the element from which the event is expected. There are three forms of From corresponding to the type of element to expect:
+* TestSipEndPoint - from must be the endpoint
+* TestProxy - last via must be this element
+* an arbitrary Uri
+** request - must be a single contact and the Uri must match the contact
+** response - check the via of the orinator
+
+====== Contact ======
+
+This predicate memento remembers the TestSipEndPoint it was created from and the TestSipEndPoint that will correspond to the contact (there must be exactly one contact for the predicate to succeed).
+
+==== Check Predicates ====
+
+Check predicates are functors that implement bool operator()(boost::shared_ptr<Event> event) const. 
+The method check takes a functor of the above form and creates an action memento from it. When the expect action is triggered, the predicate is executed given the event. If the predicate returns false, the test fails.
+
+* CheckRport - created with an expected rport. If the event rport (from the Via) does not match the given rport, this predicate returns false.
+
+==== MessageExpectActions ====
+
+MessageExpectActions execute arbitrary code when their expectation matches. MessageExpectActions must have a SipEvent available when they fire.
+
+The message expect action hierachy is relatively deep. For clarity, the hierarchy is on its own page [[TFM Message Expect Actions]].
+
+=== Message Conditioners ===
+
+Message conditioners are functors that modify or store the message. Message conditioners can be composed; each returns the message as conditioned for possible further conditioning. Message condition composition is performed by explcitly composing conditioning mementos. That is compose(a, b) produces a new conditioner that applies the condition a to the results of applying the condition b to the message returned from the action. If no message is returned by the action, no conditions are applied and no message is sent.
+
+==== IdentityMessageConditioner ====
+This conditioner does nothing to the message. It is the default message conditioner for all [[TFM_Message_Expect_Actions#MessageExpectAction]]s.
+
+==== SaveMessage ====
+
+Keep a pointer to the message as it passes through.
