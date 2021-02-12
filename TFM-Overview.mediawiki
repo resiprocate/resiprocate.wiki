@@ -491,7 +491,7 @@ There are several interfaces for specifying the request Url (the document of int
 Accessed with the refer and referReplaces methods on TestSipEndPoint.
 
 ===== MessageActions =====
-MessageActions are mementos for executable funtions that may be used to start a sequence or may be used in an expectation if the triggering event is not required. The message produced by the message action can be conditioned [[#Message Conditioners]].
+MessageActions are mementos for executable funtions that may be used to start a sequence or may be used in an expectation if the triggering event is not required. The message produced by the message action can be conditioned [[TFM-Overview#Message Conditioners|Message Conditioners]].
 
 ===== Invite =====
 
@@ -550,7 +550,7 @@ The message expect action hierachy is relatively deep. For clarity, the hierarch
 Message conditioners are functors that modify or store the message. Message conditioners can be composed; each returns the message as conditioned for possible further conditioning. Message condition composition is performed by explcitly composing conditioning mementos. That is compose(a, b) produces a new conditioner that applies the condition a to the results of applying the condition b to the message returned from the action. If no message is returned by the action, no conditions are applied and no message is sent.
 
 ==== IdentityMessageConditioner ====
-This conditioner does nothing to the message. It is the default message conditioner for all [[TFM_Message_Expect_Actions#MessageExpectAction]]s.
+This conditioner does nothing to the message. It is the default message conditioner for all [[TFM-Message-Expect-Actions#MessageExpectAction|MessageExpectAction]]s.
 
 ==== SaveMessage ====
 
