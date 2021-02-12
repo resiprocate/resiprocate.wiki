@@ -203,11 +203,11 @@ STL like container.
 |-
 |Accept 
 |h_Accepts 
-|[[#Mime|Mime]]s 
+|[[Use-Overview#Mime|Mime]]s 
 |-
 |Accept-Contact 
 |h_AcceptContacts 
-|[[#NameAddr|NameAddr]]s 
+|[[Use-Overview#NameAddr|NameAddr]]s 
 |}
 
 The following table lists each of the reSIP types for managing headers. A
