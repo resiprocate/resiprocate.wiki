@@ -95,11 +95,11 @@ To view source code:
 
 === How to Participate ===
 *You can discuss recon ongoing development at [http://list.resiprocate.org/mailman/listinfo/recon-devel recon developer mailing list]. 
-*Currently recon is held as a subtree of the reSIProcate source base at https://svn.resiprocate.org/rep/resiprocate/.
+*Currently recon is held as a subtree of the reSIProcate source base at https://github.com/resiprocate/resiprocate.
 *You can read how to use subversion with reSIProcate at [[Quick Subversion Checkout and Compilation HOWTO]].
-*You can view recon source [https://svn.resiprocate.org/viewsvn/resiprocate/main/resip/recon/ code]
-*You can view reflow source [https://svn.resiprocate.org/viewsvn/resiprocate/main/reflow/ code]
-*You can view sipXtapi source [http://scm.sipfoundry.org/viewvc/sipX/main/ code]
+*You can view recon source [https://github.com/resiprocate/resiprocate/tree/master/resip/recon code]
+*You can view reflow source [https://github.com/resiprocate/resiprocate/tree/master/reflow code]
+*You can view sipXtapi source [http://sipxsvn.sipez.com/rep/sipX/main/ code]
 
 == Project Details ==
 
