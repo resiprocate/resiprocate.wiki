@@ -11,7 +11,7 @@ You build directory structure should be setup as follows:
 
 # Go to directory where you want to create build env.
 # git clone https://github.com/resiprocate/resiprocate resip
-# svn checkout https://scm.sipfoundry.org/rep/sipX/main sipXtapi
+# svn checkout http://sipxsvn.sipez.com/rep/sipX/main sipXtapi
 # Obtain Open SSL version 1.0.1 or higher and place in contrib/openssl - (for Windows try this distribution: http://slproweb.com/products/Win32OpenSSL.html)
 
  Note:  sipXtapi SVN repository has changed locations over time from: 
