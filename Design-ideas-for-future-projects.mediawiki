@@ -1,5 +1,5 @@
-*[[Conversation Manager]]
-*[[Media Framework]]
-*[[Configuration]]
+*[[Conversation Manager design ideas]]
+*[[Media Framework design ideas]]
+*[[Configuration design ideas]]
 
-*[[Strawman Task List]]
+*[[Strawman Task List for design ideas]]
