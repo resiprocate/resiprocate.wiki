@@ -35,7 +35,7 @@ traversal solution.  reflow uses the reTurn project for NAT traversal.  The flow
 * DTLS-SRTP encrypted
 
 For more details check out:
-* [[Reflow_API|reflow API]]
+* [[Reflow API|reflow API]]
 * [[Reflow SRTP Implementation Notes]]
 * [[ReTurn Overview]]
 
