@@ -1,0 +1,4 @@
+ resip::InMemoryRegistrationDatabase mRegData;
+ ...
+ mDum->setServerRegistrationHandler(this);
+ mDum->setRegistrationPersistenceManager(&mRegData);
