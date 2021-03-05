@@ -1,0 +1,14 @@
+The conversation manager deals with operations at the conversation/conference level.  Examples of primitives at this level or interaction:
+* make call
+* accept call
+* reject call
+* divert call
+* hold / unhold call
+* add party
+* delete party
+* complete transfer
+* join calls
+* split conference
+* create/destroy sidebar
+* move parties in to/out of sidebar
+* modify media for a specific party
