@@ -41,7 +41,7 @@ For more details check out:
 
 
 === What is sipXtapi? ===
-recon uses only the media framework portion of the LGPL licensed sipXtapi open source project.  sipXtapi is full SIP User Agent SDK.  It consists of a number of [http://sipxtapi.sipfoundry.org/wiki/SipXtapi#sipX_Libraries underlying libraries], that include a media framework, called [http://sipxtapi.sipfoundry.org/wiki/SipXmediaLib_Overview sipXmediaLib] that is capable, amongst other tasks, of the following:
+recon uses only the media framework portion of the LGPL licensed sipXtapi open source project.  sipXtapi is full SIP User Agent SDK.  It consists of a number of [http://sipxwiki.sipez.com/wiki/SipXtapi#sipX_Libraries underlying libraries], that include a media framework, called [http://sipxwiki.sipez.com/wiki/SipXmediaLib_Overview sipXmediaLib] that is capable, amongst other tasks, of the following:
 * RTP encoding and decoding
 * Codec encoding and decoding - including support for G.711A/u, AMR NB/WB, G.722, G.726, G.729, GSM FR, iLBC, Speex NB/WB/UWB, RFC4733 DTMFs
 * Media mixing capabilities (Bridge Mixer)
