@@ -1,5 +1,4 @@
 *[[Conversation Manager design ideas]]
 *[[Media Framework design ideas]]
-*[[Configuration design ideas]]
 
 *[[Strawman Task List for recon]]
