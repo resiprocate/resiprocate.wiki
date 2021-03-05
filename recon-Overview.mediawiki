@@ -106,7 +106,7 @@ To view source code:
 * [[recon Overview]]
 * [[Building recon]]
 * [[Using recon]]
-* recon Sequence Diagram  [[media:ConvManSequence.png|PNG]] [[media:ConvManSequence.pdf|PDF]]
+* recon Sequence Diagram  [https://github.com/resiprocate/resiprocate/wiki/images/ConvManSequence.png PNG] or [https://github.com/resiprocate/resiprocate/wiki/images/ConvManSequence.pdf PDF]
 * [[Using testUA]]
 * [[Limitations with sipXtapi media Integration]]
 * [[Design_ideas_for_future_projects|Original Planning Notes]]
