@@ -2,4 +2,4 @@
 *[[Media Framework design ideas]]
 *[[Configuration design ideas]]
 
-*[[Strawman Task List for design ideas]]
+*[[Strawman Task List for recon]]
