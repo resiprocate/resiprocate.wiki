@@ -68,13 +68,6 @@ repro is distributed under the [http://opensource.org/licenses/vovidapl.php Vovi
 * [[Using reSIProcate and repro for Federated VoIP|Federated VoIP]] based on RFC 5922 (from v1.8 onwards)
 * Configurable and flexible [[ENUM]] dialing automatically finds SIP addresses associated with phone numbers
 
-=== Upcoming Features ===
-* Support for Postgres
-* Being an Event Server
-** Presence Server
-** SIP Dialog Package Server 
-   (note several people think this is a bad idea)
-
 === Support ===
 
 The repro users can discuss with other users about their doubts/questions to the [http://list.resiprocate.org/mailman/listinfo/repro-users repro users mailing list]. 
