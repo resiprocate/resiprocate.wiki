@@ -1,0 +1,10 @@
+reSIProcate projects use the [http://www.doc.ic.ac.uk/lab/cplus/c++.rules/ ellemtel] documentation convention.
+
+* Emacs supports (of course) the ellemtel indentation conventions.
+* [http://www.eclipse.org Eclipse C Development Toolkit] can be used, just import the [https://svn.resiprocate.org/viewsvn/resiprocate/main/eclipse-ellemtel-code-style.xml?view=co Ellemtel definition for Eclipse] from the reSIProcate repository
+
+There are plenty of holes in Ellemtel -- when in doubt, do something similar to code already in place.
+
+Tab settings:
+# Setup your tab insert to insert spaces and not tab characters.
+# Tab spacing is 3 spaces per indent level
