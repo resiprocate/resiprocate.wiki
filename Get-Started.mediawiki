@@ -1,0 +1,36 @@
+=How to Get Started=
+
+==#1 - Get a copy of the code==
+Either grab a tarball of the latest release from the [[ReSIProcate Releases]] page or use [http://git-scm.org Git] to grab the latest working code ([[DeveloperQuickstart]]).
+
+==#2 - Select Project/API to Start Working With==
+===reSIProcate stack===
+*Overview:  Core SIP stack.  Handles SIP transactions, manages transports.  Does not work with SIP messaging at the Dialog layer.  Most users will not start by exclusively using this layer, instead start with either the DUM, repro, or recon layers.
+*Location in source tree: ''resip/stack''
+*Documentation:  
+**There is information on this wiki - [[Resip Overview]].
+**Some crude design diagrams and documentation can be found in [https://github.com/resiprocate/resiprocate/tree/master/resip/stack/doc main/resip/stack/doc]
+*Samples:  The unit test programs provide good sample uses of the classes, they can be found at [https://github.com/resiprocate/resiprocate/tree/master/resip/stack/test main/resip/stack/test] and [https://github.com/resiprocate/resiprocate/tree/master/rutil/test main/rutil/test].  In particular, check out [https://github.com/resiprocate/resiprocate/blob/master/resip/stack/test/testStack.cxx main/resip/test/testStack.cxx].
+
+===The Dialog Usage Manager (DUM)===
+*Overview:  Sits above the core SIP stack and deals with SIP Dialog creation and handling.  Can be used to setup Registrations, Calls/InviteSessions, Subscriptions, Publications, etc.  For Invite Sessions, hands received SDP bodies to the application for handling.  Does not have any logic for forming an SDP answer from an offer, or any media handling capability.  Most applications start with this layer, as it offers the high degree of flexibility and extensibility for building SIP based applications.  
+*Location in source tree: ''resip/dum''
+*Documentation:  
+**There is information on this wiki - [[DUM Overview]].
+**Some crude design diagrams and documentation can be found in [https://github.com/resiprocate/resiprocate/tree/master/resip/dum/doc main/resip/dum/doc]
+*Samples:  The unit test programs provide good sample uses, they can be found at [https://github.com/resiprocate/resiprocate/tree/master/resip/dum/test main/resip/dum/test].  In particular, check out the files pre-fixed as basicClient.
+
+===Conversation Manager (recon)===
+*Overview:  Sits above the core SIP stack and DUM layers and deals with media, Offer/Answer and the required SIP messaging.  Uses the sipXtapi media stack to provide audio RTP handling.  
+*Location in source tree: ''resip/recon''
+*Documentation:  
+**There is information on this wiki - [[recon Overview]].
+**Some documentation can be found in [https://github.com/resiprocate/resiprocate/tree/master/resip/recon/doc main/resip/recon/doc].
+*Samples:  The unit test programs provide good sample uses, they can be found at [https://github.com/resiprocate/resiprocate/tree/master/resip/recon/test main/resip/recon/test].  In particular, check out [https://github.com/resiprocate/resiprocate/blob/master/resip/recon/test/testUA.cxx testUA.cxx].
+
+===repro SIP Proxy===
+*Overview:  Sits above the core SIP stack, uses DUM for registration handling and the core stack to proxy SIP messaging.  
+*Location in source tree: ''main/repro''
+*Documentation:  
+**[https://github.com/resiprocate/resiprocate/wiki/docs/Repro_1.8_Overview.pdf repro 1.8 Overview]
+**There is information on this wiki - [[About Repro]].
