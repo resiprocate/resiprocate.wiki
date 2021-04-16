@@ -1,0 +1,12 @@
+It is possible to search the [http://list.resiprocate.org mailing lists] using an advanced feature of the [http://www.google.com google search engine].  There are two ways to accomplish this:
+# Go to www.google.com and select Advanced Search.  Enter any of the following into the Domain option.
+## http://list.resiprocate.org/archive/resiprocate-users/
+## http://list.resiprocate.org/archive/resiprocate-devel/
+## http://list.resiprocate.org/archive/repro-users/
+## http://list.resiprocate.org/archive/repro-devel/
+## Or just http://list.resiprocate.org/archive/
+#Or - Use the following markup in the standard search box (quotes are not necessary):  string_to_search_for_here site:http://list.resiprocate.org/archive/
+
+ Examples:
+ "getting started" site:http://list.resiprocate.org/archive/
+ b2bua site:http://list.resiprocate.org/archive/
