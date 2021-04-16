@@ -10,7 +10,7 @@ reSIProcate is applying for participation in [http://www.google-melange.com/gsoc
 
 The community is delighted to acknowledge the success of previous student contributions to reSIProcate:
 
-* In GSoC 2013, [https://github.com/catalinusurelu CÄƒtÄƒlin Constantin UÈ™urelu] worked on the [[SIP_Over_WebSocket_Cookies|cookie support for SIP over WebSockets]] (in collaboration with the Debian Project).
+* In GSoC 2013, [https://github.com/catalinusurelu Catalin Constantin Usurelu] worked on the [[SIP_Over_WebSocket_Cookies|cookie support for SIP over WebSockets]] (in collaboration with the Debian Project).
 
 == Where to start, communication ==
 
