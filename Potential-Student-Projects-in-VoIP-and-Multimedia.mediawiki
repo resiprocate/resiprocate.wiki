@@ -36,7 +36,7 @@ By contributing to an open source project, you get extra benefits that you would
 
 == Potential project ideas list ==
 
-* Extending the [[Telepathy_Connection_Manager|Telepathy Connection Manager for the Linux desktop]]
+* Extending the [[Telepathy-Connection-Manager|Telepathy Connection Manager for the Linux desktop]]
 * Extending the `click to dial' applications
 ** build a GUI around them
 ** make configuration easier
