@@ -6,7 +6,6 @@
 * [[DNS]]
 * [[Using TLS]]
 * [[STUN support]]
-* [[Sample Application with RTP (Media)]]
 * [[SigComp Support]]
 * [[Random number generation]]
 * [[SipStack Event Loop]] (threads & epoll)
