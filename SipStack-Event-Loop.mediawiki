@@ -43,7 +43,7 @@ This implementation uses the FdSet class, which is a light wrapper around the se
 ====FdPollImplEpoll====
 This implementation uses the epoll() system call. The key advantage of this implementation is that it allows 100k+ open sockets. It is available on Linux and some other POSIX platforms; it is not available on Windows.
 
-This implementation is compiled in via the HAVE_EPOLL preprocessor macro or the configure script option "--enable-epoll"; see [[Configuration_Options]].
+This implementation is compiled in via the HAVE_EPOLL preprocessor macro or the configure script option "--enable-epoll"; see [[Configuration-Options]].
 
 ====FdPollImplPoll====
 This implementation uses the WSAPoll/poll() system call. The key advantage of this implementation is that it allows thousands of open sockets. It is available on Linux and some other POSIX platforms (although Epoll is more efficient if available); it available on Windows and recommended for use on Windows platforms.
