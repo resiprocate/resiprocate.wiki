@@ -4,8 +4,7 @@ In order to use a TLS transport you must
 *create a Security object before creating a SipStack - pass the certificate file location to the Security constructor (default on windows is c:\sipCerts and default on linux is ~/.sipCerts/
 *pass the created Security object to the SipStack constructor
 *add a TLS transport by using the addTransport method of the SipStack interface (or DialogUsageManager interface - if using DUM):
-<syntaxhighlight lang="cpp">
-      /** 
+      /*
          Used by the application to add in a new built-in transport.  The transport is
          created and then added to the Transport Selector.
  
@@ -41,7 +40,7 @@ In order to use a TLS transport you must
                                                                   // based stuff 
                          const Data& privateKeyPassPhrase = Data::Empty,
                          SecurityTypes::SSLType sslType = SecurityTypes::TLSv1);
-</syntaxhighlight>
+
 * For acting as a TLS server - ensure a domain_cert_<domainname>.pem and domain_key_<domainname>.pem exists in the certificate store for the domainname bound to this transport
 * For acting as a TLS client - ensure the proper certificate authority certificates (root_cert_<CA>.pem) exist in the certificate store
 
