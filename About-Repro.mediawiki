@@ -77,7 +77,6 @@ Several companies are in the process of putting together commercial support plan
 
 You can discuss repro ongoing development at [repro developer mailing list http://list.resiprocate.org/mailman/listinfo/repro-devel]. 
 Currently repro is held as a subtree of the reSIProcate source base at http://svn.resiprocate.org/rep/resiprocate/.
-You can read how to use subversion with reSIProcate at [[Quick Subversion Checkout and Compilation HOWTO]]
 
 == Project Details ==
 
