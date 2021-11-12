@@ -26,7 +26,7 @@ A dum application creates a dum object, typically a single dum object for the en
 == Working with the Dialog Usage Manager ==
 * [[How to use dum|How to use DUM]]
 * [[DUM Internals|DUM Internals]]
-* [http://www.estacado.net/resip/sip/resiprocate/dum/html/ Doxygen Documentation] (Generated from head periodically)
+* [http://www.estacado.net/resip/sip/resiprocate/dum/html/ Doxygen Documentation] (Generated from head periodically - CURRENTLY OFFLINE)
 
 
 == Planning Pages ==
