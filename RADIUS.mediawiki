@@ -61,7 +61,7 @@
 
 == Development notes ==
 
-* Please see [[Improving-RADIUS-Support]] for a more thorough analysis of further work required in the RADIUS code
+* Please see [[Improving RADIUS Support]] for a more thorough analysis of further work required in the RADIUS code
 * The current implementation is not highly optimized
 ** it creates a thread to process each RADIUS request
 ** a slightly more efficient model would use a pool of worker threads
