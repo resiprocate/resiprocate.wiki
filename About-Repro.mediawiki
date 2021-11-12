@@ -26,7 +26,7 @@ needed to run a SIP service.
 
 === Getting started - Quick Start ===
 
-* Read the [[media:Repro_1.8_Overview.pdf|repro 1.8 Overview]] document
+* Read the [https://github.com/resiprocate/resiprocate/wiki/docs/Repro_1.8_Overview.pdf repro 1.8 Overview] document
 * See the [http://rtcquickstart.org RTC Quick Start Guide] based on repro
 * See this guide to [[ReproMutualTLSAuthenticationJitsi|Mutual TLS authentication with the Jitsi SIP client]]
 
