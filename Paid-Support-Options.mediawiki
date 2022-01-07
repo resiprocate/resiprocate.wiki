@@ -1,0 +1,17 @@
+
+{| class="wikitable"
+!Name
+!Experience
+!Location
+!Contact
+|-
+|Scott Godin
+|Windows, C++, general SIP, WebRTC
+|Canada
+|[http://www.sipspectrum.com/ SIP Spectrum]
+|-
+|Daniel Pocock
+|Linux, release management and tools, C++, general SIP, WebRTC
+|Europe
+|[https://softwarefreedom.institute Software Freedom Institute]
+|}
