@@ -13,7 +13,7 @@ User Profile answers the questions: whatâ€™s the AOR, what are the credenti
 
 GRUU stuff is also handled here.
 
-Client Outbound settings are also handled here, see [[DUM_Client_Outbound_Support]]
+Client Outbound settings are also handled here, see [[DUM Client Outbound Support]]
 
 = Master Profile =
 
