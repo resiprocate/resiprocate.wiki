@@ -7,6 +7,7 @@
 * Bandwidth check
 * TCP Relay
 * Short Term passwords do not make any sense in reTurnServer (outside of RFC3489 backcompat) - they need to be supported on client APIs
+* [[reTurn Server Asynchronous Authentication]]
 
 
 ===TURN TODO's===
