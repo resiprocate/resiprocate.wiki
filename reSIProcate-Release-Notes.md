@@ -1,5 +1,5 @@
 *  9-May-2020 - [[reSIProcate 1.12 Release]] 
-* 11-Mar-2020 - [[reSIProcate 1.11 Release]] Beta
+* 11-Mar-2020 - [[reSIProcate 1.11 Beta Release]]
 * 15-May-2015 - [[reSIProcate 1.10 Release]]
 * 11-Feb-2014 - [[reSIProcate 1.9 Release]]
 *  9-Apr-2013 - [[reSIProcate 1.8 Release]]
