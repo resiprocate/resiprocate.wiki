@@ -319,7 +319,3 @@ The following data is stored in the InMemoryRegistrationDatabase class and is tr
 
 See the following doc for sample XML that is transported:  [https://github.com/resiprocate/resiprocate/wiki/docs/Repro_1.8_Overview.pdf repro 1.8 Overview]
 
-=== Troubleshooting ===
-
-#[[Running Repro on the same machine as a User Agent]]
-#[[Ensuring that repro can proxy SUBSCRIBE and PUBLISH requests]]
