@@ -84,9 +84,8 @@ Currently repro is held as a subtree of the reSIProcate source base at http://sv
 * [[About Repro]]
 * [[Using Repro]]
 * [[Extending Repro]]
-* [[Repro Internal Design]]
-* [[Test Plan]]
-* [[Repro Releases]] (Currently at Repro Capuchin)
+* [https://github.com/resiprocate/resiprocate/wiki/docs/Repro_1.8_Overview.pdf repro 1.8 Overview]
+
 
 === Current Features ===
 
