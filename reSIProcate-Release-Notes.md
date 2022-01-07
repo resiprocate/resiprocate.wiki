@@ -1,3 +1,5 @@
+* 11-Feb-2014 - [[reSIProcate 1.9 Release]]
+*  9-Apr-2013 - [[reSIProcate 1.8 Release]]
 * 17-May-2011 - [[reSIProcate 1.7 Release]]
 * 23-Dec-2009 - [[reSIProcate 1.6 Release]]
 * 19-Jun-2009 - [[reSIProcate 1.5 Release]]
