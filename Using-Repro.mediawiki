@@ -204,7 +204,7 @@ Routes are used by repro to send certain requests to a particular location. The 
 
 Since it is easy to make mistakes entering regular expressions, you can test your static routes in the Show Routes page. Type in a SIP URI, click Test Route. You should see the rewritten URL below.
 
-See [[Common Routes and Patterns| Common_rePro_Routes]] for some commonly used
+See [[Common rePro Routes and Patterns]] for some commonly used
 routes and regular expressions used in routes.
 
 Note:  Repro processes all routes and adds ALL matching route destinations to the target route set.  The order number will determine the order that the matching destinations will be attempted.
