@@ -12,7 +12,7 @@
 * 23-Oct-2007 - [[reSIProcate 1.2 Release]]
 * 30-Mar-2007 - [[reSIProcate 1.1 Release]]
 *  9-Mar-2007 - [[reSIProcate 1.0.3 Release]] 
-* 20-Nov-2006 - [[reSIProcate 1.0.2 Release]] 
-* 11-Nov-2006 - [[reSIProcate 1.0.1 Release]] 
-* 29-Sep-2006 - [[reSIProcate 1.0.0 Release]] 
+* 20-Nov-2006 - reSIProcate 1.0.2 Release 
+* 11-Nov-2006 - reSIProcate 1.0.1 Release 
+* 29-Sep-2006 - reSIProcate 1.0.0 Release 
 * 11-Jul-2005 - [[reSIProcate 0.9.0 Release]] 
