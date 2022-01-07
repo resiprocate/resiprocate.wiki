@@ -1,5 +1,6 @@
 * Navigation
 ** [[Main-Page|Home]]
+** [[Paid Support Options]]
 ** [http://www.resiprocate.org/files/pub/reSIProcate/releases Downloads]
 ** [[Faq|FAQ]]
 ** [https://list.resiprocate.org/ Mailing Lists]
