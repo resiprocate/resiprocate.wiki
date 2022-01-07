@@ -25,3 +25,4 @@ You can browse the mailling list archives and subscibe from the [http://list.res
 * [[Advanced topics]]
 * [[Planning pages]]
 * [[Faq|FAQ]]
+* [[reSIProcate Release Notes]]
