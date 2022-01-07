@@ -316,43 +316,8 @@ The following data is stored in the InMemoryRegistrationDatabase class and is tr
 ***SipPath - Path header from registration
 ***Instance - Instance parameter from the contact header
 ***RegId - Registration Id parameter from the contact header
- 
-Sample XML Format for Initial Sync Request
- <InitialSync>
-    <Request>
-       <Version>2</Version>
-    </Request>
- </InitialSync>
 
-Sample XML Format for Initial Sync Response
- <InitialSync>
-    <Request>
-       <Version>2</Version>
-    </Request>
-    <Response>
-       <Result Code="200">Initial Sync Completed.</Result>
-    </Response>
- </InitialSync>
-
- Sample XML Format for Registration Information
- <reginfo> 
- 	<aor>sip:user@sipdomain.com</aor>
- 	<contactinfo>
- 		<contacturi>sip:user@192.168.1.3:11480</contacturi>
- 		<expires>1320</expires>
- 		<lastupate>343</lastupdate>
- 		<receivedfrom>2562B2C223EF</receivedfrom>
- 		<sippath></sippath>
- 		<instance></instance>
- 		<regid></regid>
- 	</contactinfo>
- 	<contactinfo>
- 	...
- 	</contactinfo>
- </reginfo>
- 
- Note:  empty XML tags, such as 'instance', can be removed and are only shown here for illustrative purposes.
-
+See the following doc for sample XML that is transported:  [https://github.com/resiprocate/resiprocate/wiki/docs/Repro_1.8_Overview.pdf repro 1.8 Overview]
 
 === Troubleshooting ===
 
