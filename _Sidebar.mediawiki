@@ -1,5 +1,5 @@
 * Navigation
-** [[Main-Page|Home]]
+** [[Home]]
 ** [[Paid Support Options]]
 ** [http://www.resiprocate.org/files/pub/reSIProcate/releases Downloads]
 ** [[Faq|FAQ]]
