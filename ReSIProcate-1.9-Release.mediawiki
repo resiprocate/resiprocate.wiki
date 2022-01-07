@@ -1,4 +1,15 @@
-* v1.9.0 released 2014-02-11
+v1.9.0 released 2014-02-11
+
+= Getting the software =
+
+== Download ==
+
+* [https://www.resiprocate.org/files/pub/reSIProcate/releases Download Directory]
+* [https://svn.resiprocate.org/rep/resiprocate/branches/resiprocate-1.9 Subversion Path to Release Branch]
+* [http://packages.debian.org/source/sid/resiprocate Official Debian packages]
+* [https://launchpad.net/ubuntu/+source/resiprocate Official Ubuntu packages (since Quantal Quetzal)]
+* [http://koji.fedoraproject.org/koji/packageinfo?packageID=15875 Official Fedora RPM packages]
+* [http://patchwork.openwrt.org/patch/2655/ OpenWRT] - patch submitted for building repro and reTurnServer packages to run in [http://www.openwrt.org OpenWRT] routers
 
 Highlights in 1.9:
 * Session/registration accounting
@@ -10,4 +21,14 @@ Highlights in 1.9:
 * Android support
 * Multiple users in reTurn
 * Many stability/bug fixes
+
+== GIT ==
+https://github.com/resiprocate/resiprocate.git
+ Branch: resiprocate-1.9
+https://github.com/resiprocate/resiprocate/tree/resiprocate-1.9
+
+= Release Notes v 1.9 =
+https://github.com/resiprocate/resiprocate/blob/resiprocate-1.9/ChangeLog
+
+
 
