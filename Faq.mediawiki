@@ -1,3 +1,6 @@
+=== Why is my application randomly crashing? ===
+Make sure you are following the stack/dum API restrictions with respect to threading:  [[DUM Threading]]
+
 === Nothing is happening, what's wrong? ===
 You must add transports.
 
