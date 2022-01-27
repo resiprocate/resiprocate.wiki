@@ -54,7 +54,7 @@ recon uses only the media framework portion of the LGPL licensed sipXtapi open s
 recon uses the sipXmediaAdapterLib, sipXmediaLib, sipXportLib, and sipXsdpLib projects to add the above capabilites.
 
 For more details check out:
-* http://www.sipxtapi.org/
+* https://github.com/sipXtapi/sipXtapi
 
 To view source code:
 * https://github.com/sipXtapi/sipXtapi/
