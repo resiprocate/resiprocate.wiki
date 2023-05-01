@@ -96,7 +96,7 @@ All users of reSIProcate are encouraged to use the most recent release.
 * How to [[Get Started]]
 * Special information for [[Potential Student Projects in VoIP and Multimedia]] with reSIProcate
 * Legacy [http://list.resiprocate.org Mailing Lists].  Please use GitHub discussions going forward.
-* [[Searching the Legacy Mailing Lists]] 
+* [[Searching the Mailing Lists]] - Legacy Mailing Lists only
 * Browse the [https://github.com/resiprocate/resiprocate code]
 * Browse the [http://svn.resiprocate.org/dox/ code's internal documentation] (temporarily offline - need to work into CI process)
 * Start your own working copy: [[DeveloperQuickstart]]
