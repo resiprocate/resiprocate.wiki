@@ -29,7 +29,7 @@ reSIProcate DNS layer has a built-in cache for individual DNS resource records. 
 *greylisted => stack will only send to that tuple unless no other tuples remain (if all tuples are greylisted, they're all fair game)
 *blacklisted => stack will refuse to send to that tuple
 
-Generally, resip greylists on transport failure or transaction timeout, blacklists on a 503 with a Retry-After, and if support is compiled in (USE_DNS_VIP define), we whitelist whenever a transaction gets a response (this can help a client to re-use the same SBC/proxy for every request they send - some people feel this is a bad approach, but it is disabled at compile time by default). This means that in cases where a server is unreachable, resip will not full-on refuse to try to contact it again, since it is only greylisted. If the server _tells_ us to not contact it again for 10 seconds, we will honor that request, because that results in a blacklist.
+Generally, resip greylists on transport failure or transaction timeout, blacklists on a 503 with a Retry-After, and if useDnsVip is enabled when creating the SipStack, we whitelist whenever a transaction gets a response (this can help a client to re-use the same SBC/proxy for every request they send - some people feel this is a bad approach, but it is disabled at compile time by default). This means that in cases where a server is unreachable, resip will not full-on refuse to try to contact it again, since it is only greylisted. If the server _tells_ us to not contact it again for 10 seconds, we will honor that request, because that results in a blacklist.
 
 =DNS Record Failover=
 resip will try multiple DNS results if there are failures detected with the highest priority result <b>before the SIP transaction times out</b>. Such failures include:
@@ -101,7 +101,7 @@ Will result in three SRV lookups: _sips._tcp.example.com, _sip._tcp.example.com 
 *host record is removed from any whitelist when tuple is greylisted
 
 ==Whitelist==
-*disabled by default - define USE_DNS_VIP to enable
+*disabled by default - pass useDnsVip as true when creating the SipStack to enable
 *tracked by RRVip class
 *RRVip stores one entry in the VIP table for each DNS query in the path (ie. NAPTR->SRV->A/AAAA)
 *DNS path is whitelisted when we receive any response that doesn't result in a grey list or a black list
