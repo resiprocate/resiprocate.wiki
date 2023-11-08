@@ -58,7 +58,9 @@ For more details check out:
 
 To view source code:
 * https://github.com/sipXtapi/sipXtapi/
-* [https://github.com/sipXtapi/sipXtapi/blob/master/sipXmediaAdapterLib/interface/mi/CpMediaInterface.h Main Media Interface header file for sipXtapi users (CpMediaInterface.h).]
+* [https://github.com/sipXtapi/sipXtapi/blob/master/sipXmediaAdapterLib/interface/mi/CpMediaInterface.h CpMediaInterface.h] - Main media interface header file for sipXtapi users
+* [https://github.com/sipXtapi/sipXtapi/blob/master/sipXmediaAdapterLib/sipXmediaMediaProcessing/include/CpTopologyGraphInterface.h  CpTopologyGraphInterface.h] - Other main media interface header file for sipXtapi users.  CpTopologyGraphInterface.h inherits from CpMediaInterface.h, and offers more advanced media API's.  This is the interface that recon uses.
+
 
 === Initial Project Team ===
 * Rohan Mahy
