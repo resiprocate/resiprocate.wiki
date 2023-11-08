@@ -41,7 +41,7 @@ For more details check out:
 
 
 === What is sipXtapi? ===
-recon uses only the media framework portion of the LGPL licensed sipXtapi open source project.  sipXtapi is full SIP User Agent SDK.  It consists of a number of [http://sipxwiki.sipez.com/wiki/SipXtapi#sipX_Libraries underlying libraries], that include a media framework, called [http://sipxwiki.sipez.com/wiki/SipXmediaLib_Overview sipXmediaLib] that is capable, amongst other tasks, of the following:
+recon uses only the media framework portion of the LGPL licensed sipXtapi open source project.  sipXtapi is full SIP User Agent SDK.  It consists of a number of underlying libraries, that include a media framework, called [https://github.com/sipXtapi/sipXtapi/wiki/SipXmediaLib_Overview sipXmediaLib] that is capable, amongst other tasks, of the following:
 * RTP encoding and decoding
 * Codec encoding and decoding - including support for G.711A/u, AMR NB/WB, G.722, G.726, G.729, GSM FR, iLBC, Speex NB/WB/UWB, RFC4733 DTMFs
 * Media mixing capabilities (Bridge Mixer)
@@ -67,17 +67,17 @@ To view source code:
 
 === Key Features ===
 * Correct and comprehensive implementation of the relevant standards from the SIP working groups
-* Support for SIP signalling over UDP/TCP/TLS protocols over both IPv4 and IPv6
-* Asynchrounous client APIs
+* Support for SIP signaling over UDP/TCP/TLS protocols over both IPv4 and IPv6
+* Asynchronous client APIs
 * Sending media over TURN UDP/TCP/TLS allocations using a UDP relay
 * STUN binding discovery for SDP body
-* SRTP via SDES key negotiaion
+* SRTP via SDES key negotiation
 * SRTP via DTLS-SRTP key negotiation
 * Supported Codecs (via sipXtapi):  G711u/a, GSM, iLBC, speex
 * Audio file memory cache
 * Target-Dialog support (draft-ietf-sip-target-dialog)
 * Auto-answer support
-* SIP Subcription support
+* SIP Subscription support
 * Multi-Registration support with Digest Authentication
 * Bridge Mixing
 * Variable Participant Contribution Levels
