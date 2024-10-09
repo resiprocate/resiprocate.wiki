@@ -3,7 +3,6 @@
 * Install the [http://packages.debian.org/repro repro SIP proxy using the packages from Debian] or another Linux distribution like Fedora or Ubuntu.
 * Set these options in repro.config:
 
- AssumePath = true
  DisableOutbound = false
  EnableFlowTokens = true
 
