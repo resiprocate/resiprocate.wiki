@@ -92,7 +92,7 @@ All users of reSIProcate are encouraged to use the most recent release.
 * [https://launchpad.net/ubuntu/+source/resiprocate latest Ubuntu packages]
 
 ==Getting Started==
-* Download the [http://www.resiprocate.org/files/pub/reSIProcate/releases/ latest official source code releases]
+* Download the [https://github.com/resiprocate/resiprocate/releases latest official source code releases]
 * How to [[Get Started]]
 * Special information for [[Potential Student Projects in VoIP and Multimedia]] with reSIProcate
 * Legacy [http://list.resiprocate.org Mailing Lists].  Please use GitHub discussions going forward.
