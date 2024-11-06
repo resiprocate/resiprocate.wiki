@@ -1,7 +1,7 @@
 * Navigation
 ** [[Home]]
 ** [[Paid Support Options]]
-** [http://www.resiprocate.org/files/pub/reSIProcate/releases Downloads]
+** [https://github.com/resiprocate/resiprocate/releases Downloads]
 ** [[Faq|FAQ]]
 ** [https://list.resiprocate.org/ Mailing Lists]
 ** [https://www.resiprocate.org/bugzilla/ Bug Database]
