@@ -14,7 +14,7 @@ For more information:
 
 == Mailing List ==
 
-You can browse the mailling list archives and subscibe from the [http://list.resiprocate.org/mailman/listinfo/resiprocate-devel mailman interface page] to the list.
+You can browse the legacy mailing list archives from the [https://list.resiprocate.org/pipermail/resiprocate-devel/ mailman interface page].  For new posts please use the [https://github.com/resiprocate/resiprocate/discussions GitHub Discussions forum].
 
 == Working with ReSIProcate Code ==
 * Start your own working copy. [[DeveloperQuickstart]]
