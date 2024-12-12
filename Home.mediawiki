@@ -102,5 +102,5 @@ All users of reSIProcate are encouraged to use the most recent release.
 * Start your own working copy: [[DeveloperQuickstart]]
 * Configure the code: [[Configuration Options]]
 * [[Working with the code]]
-* [[License]]
+* [https://github.com/resiprocate/resiprocate/blob/master/LICENSE.md License]
 
