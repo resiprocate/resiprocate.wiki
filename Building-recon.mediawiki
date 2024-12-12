@@ -1,36 +1,31 @@
 ===Setting up the build environment===
 You build directory structure should be setup as follows:
- /resip/                      <- https://github.com/resiprocate/resiprocate
- /resip/contrib/openssl       <- Open SSL 1.0.1 or above (required for DTLS-SRTP support) (required in this location for Windows builds only)
- /sipXtapi                    <- https://github.com/sipXtapi/sipXtapi
+ /resip     <- https://github.com/resiprocate/resiprocate
+ /sipXtapi  <- https://github.com/sipXtapi/sipXtapi
 
 # Go to directory where you want to create build env.
 # git clone https://github.com/resiprocate/resiprocate resip
 # git clone https://github.com/sipXtapi/sipXtapi.git sipXtapi
-# Obtain Open SSL version 1.0.1 or higher and place in contrib/openssl - (for Windows try this distribution: http://slproweb.com/products/Win32OpenSSL.html)
-
- Note:  sipXtapi SVN repository has changed locations over time from: 
-        https://scm.sipfoundry.org/rep/sipX/branches/sipXtapi     to 
-        http://sipxsvn.sipez.com/rep/sipX/main/.  It is now running on
-        GitHub and using GIT.
 
  Note:  The head revision of both projects are normally kept in sync, so
         that is the best place to start.  
 
 ===Building recon on Windows===
 # Ensure the build environment is setup as indicated above.
-# Open the appropriate recon_XX_X.sln Visual Studio solution file.  
+# From the resip folder, run:  cmake -DUSE_SIPXTAPI=ON
+# Open the generated resiprocate.sln Visual Studio solution file.  
 # Build solution.
 
 ===Running testUA on Windows===
 By default you will be able to run testUA from the VS debugger, but if you decide to run testUA.exe on another machine you will need the following:
 * codec_*.dll from sipXtapi/sipXmediaLib/bin directory
 * ca.pem file in working directory - contains acceptable root certificate authority (CA) certificates for TURN over TLS
+* A copy of the OpenSSL DLLs
 * Appropriate C-runtime libraries present on the destination system
 
 
 ===Building sipXtapi on Generic Linux===
-Note:  sipXtackLib is no longer required with the addition of the DISABLE_STREAM_PLAYER define
+Note: The CMake build for linux currently uses a pre-build sipXtapi package.  However if you need the latest sipXtapi code, you will need to build it manually with the instructions below.  TODO - we need to provide instructions on how to use CMake to link with manually built sipXtapi.
 * Go to sipXtapi root
 * To build sipXportLib:
     cd sipXtapi/sipXportLib
@@ -52,23 +47,6 @@ Note:  sipXtackLib is no longer required with the addition of the DISABLE_STREAM
     autoreconf -fi
     ./configure --prefix=/tmp/stage --enable-topology-graph --disable-stream-player
     make
-
-
-===Building recon on Generic Linux===
-* Ensure the build environment is setup as indicated above.
-* Build sipXtapi as described above first.
-* If you don't need to cross compile openssl - proceed to next step, otherwise:
-    Go to resip/contrib/openssl
-    ./Configure {place-target-platform-here} --openssldir=/usr enable-tlsext
-    make depend
-    make
-* Go to resip/
-
-   ./configure \
-      LDFLAGS="-L/path/to/dtls-srtp-patched-openssl -L/path/to/sipXtapi/libs" \
-      --with-ssl \
-      --with-recon
-   make
 
 ===Running testUA on Generic Linux===
 * Go to resip/resip/recon/test
