@@ -12,7 +12,7 @@ You build directory structure should be setup as follows:
 
 ===Building recon on Windows===
 # Ensure the build environment is setup as indicated above.
-# From the resip folder, run:  cmake -DUSE_SIPXTAPI=ON
+# From the resip folder, run:  cmake -DUSE_SIPXTAPI=ON .
 # Open the generated resiprocate.sln Visual Studio solution file.  
 # Build solution.
 
