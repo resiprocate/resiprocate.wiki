@@ -23,9 +23,9 @@ few related protocols.
 
 Add your company's logo to the [[We Use ReSIProcate]] page.
 
-2022-01-07 - The reSIProcate wiki is officially moved to GitHub Wiki (you are looking at it).  We will keep www.resiprocate.org Media Wiki up for a bit in-case there is any missing information found.  Please note that there were, and still are, a number of pages that don't link to to any filled out content yet.  This is not a problem with the porting process.
+2024-12-12 - The reSIProcate build system has transitioned to CMake which is available now on the main code branch and will be available in the up coming 1.13 release.  This release also includes modernizing some uses of C++ and will require changes to your applications, see this [http://www.sipspectrum.com/blog/updating-applications-to-resip-113 blog post] for guidance.
 
-2020-11-10 - '''reSIProcate 1.13 coming soon'''.  To preview, please checkout GitHub master branch. This includes VS2019 support and modernizing some uses of C++ and will require changes to your applications, see this [http://www.sipspectrum.com/blog/updating-applications-to-resip-113 blog post] for guidance.
+2022-01-07 - The reSIProcate wiki is officially moved to GitHub Wiki (you are looking at it).  We will keep www.resiprocate.org Media Wiki up for a bit in-case there is any missing information found.  Please note that there were, and still are, a number of pages that don't link to to any filled out content yet.  This is not a problem with the porting process.
 
 2020-05-09 - '''reSIProcate 1.12 released'''
 
