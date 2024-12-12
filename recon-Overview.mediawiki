@@ -98,8 +98,8 @@ To view source code:
 
 
 === How to Participate ===
-*You can discuss recon ongoing development at [http://list.resiprocate.org/mailman/listinfo/recon-devel recon developer mailing list]. 
-*Currently recon is held as a subtree of the reSIProcate source base at https://github.com/resiprocate/resiprocate.
+*You can discuss recon ongoing development at [https://github.com/resiprocate/resiprocate/discussions GitHub Discussions]. 
+*recon is in a subtree of the reSIProcate source base at https://github.com/resiprocate/resiprocate.
 *You can view recon source [https://github.com/resiprocate/resiprocate/tree/master/resip/recon code]
 *You can view reflow source [https://github.com/resiprocate/resiprocate/tree/master/reflow code]
 *You can view sipXtapi source [https://github.com/sipXtapi/sipXtapi/ code]
@@ -119,16 +119,13 @@ To view source code:
 
 ===Current External Library Usage===
 * recon uses the reflow project which has the following dependencies
-** OpenSSL - minimum version is 1.0.1 that is the first version to include DTLS-SRTP support
+** OpenSSL - minimum version is 1.1.1
 ** ASIO 1.2.0 or above (http://asio.sourceforge.net/) - recently tested with ASIO 1.18.1
 ** libSrtp
 * sipXtapi
 
- Note:  Using boost 1.53.0 that includes ASIO 1.4.8 was considered, but this adds 
-        an extra requirement to build the boost system library.  Use of boost 1.35.0 
-        (or above) and a standalone ASIO release allows us to use boost without needing
-        to link with any boost libraries, thus making builds easier (especially on 
-        Windows based platforms).
+ Note:  Using boost that includes ASIO was considered, but this adds 
+        an extra requirement to build the boost system library.  
 
 === Licensing ===
 recon is distributed under a standard 3-clause BSD license:
