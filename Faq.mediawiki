@@ -17,11 +17,6 @@ You can use Data::from() on any class or object that supports operator << on std
 
 addTransport throws if the transport could not be created/connected. One reason the transport could fail is that the port is already in use.
 
-=== Can I remove transports? ===
-No.
-
-There are some assumptions much of the stack makes about transports that makes removing them at runtime currently infeasible (if you were to hack the code and do the simplest thing most of us have tried, you would be surprised by some spectacular crashes). We have some ideas about making changes that will make this possible in the future.
-
 === Why does dynamic_cast<MyContents*>(foo) return 0? ===
 There are three reason you may get a zero from this cast:
 # there is no body
