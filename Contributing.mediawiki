@@ -5,4 +5,4 @@
 * You may also submit contributions as patches on the mailing list
 ** Create your patches on a local Git branch
 ** Commit them
-** Use the '''git format-patch''' command to extract the commits into patch files that you can send directly to the [http://list.resiprocate.org/mailman/listinfo developer mailing list] for the relevant project
+** Use the '''git format-patch''' command to extract the commits into patch files that you can send directly to the [https://github.com/resiprocate/resiprocate/discussions GitHub Discussions List]
