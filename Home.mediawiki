@@ -87,8 +87,9 @@ Add your company's logo to the [[We Use ReSIProcate]] page.
 
 All users of reSIProcate are encouraged to use the most recent release. 
 
-* [http://packages.debian.org/resiprocate latest Debian packages] - install with '''apt-get'''
-* [https://apps.fedoraproject.org/packages/resiprocate latest Fedora packages] - install with '''yum'''
+* [https://github.com/resiprocate/resiprocate/releases GitHub reSIProcate Releases]
+<!-- * [http://packages.debian.org/resiprocate latest Debian packages] - install with '''apt-get''' -->
+<!-- * [https://apps.fedoraproject.org/packages/resiprocate latest Fedora packages] - install with '''yum''' -->
 * [https://launchpad.net/ubuntu/+source/resiprocate latest Ubuntu packages]
 
 ==Getting Started==
