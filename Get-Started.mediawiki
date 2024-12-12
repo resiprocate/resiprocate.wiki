@@ -1,7 +1,7 @@
 =How to Get Started=
 
 ==#1 - Get a copy of the code==
-Either grab a tarball of the latest release from the [[ReSIProcate Releases]] page or use [http://git-scm.org Git] to grab the latest working code ([[DeveloperQuickstart]]).
+Either grab a tarball of the latest release from [https://github.com/resiprocate/resiprocate/releases GitHub reSIProcate Releases] page or use [http://git-scm.org Git] to grab the latest working code ([[DeveloperQuickstart]]).
 
 ==#2 - Select Project/API to Start Working With==
 ===reSIProcate stack===
