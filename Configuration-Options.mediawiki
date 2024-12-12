@@ -1,3 +1,165 @@
+== CMake (reSIProcate >= 1.13) ==
+
+CMake "cached" variables are used to specify options such as whether c-ares
+should be used or not. You can get the list with:
+
+```
+$ cmake -LH
+```
+
+You can set them on the command line like:
+
+```
+$ cmake -DWITH_C_ARES=true
+```
+
+=== Options and Defaults ===
+
+Note:  Not all options are supported on all platforms.
+
+```
+// Link against SSL libraries
+WITH_SSL:BOOL=ON
+
+// Link against libc-ares (rather than rutil/dns/ares)
+WITH_C_ARES:BOOL=OFF (OFF for Windows, ON for Linux)
+
+// Link against POPT libraries
+USE_POPT:BOOL=ON
+
+// Use OpenSigComp
+USE_SIGCOMP:BOOL=OFF
+
+// Link against fmt library
+USE_FMT:BOOL=OFF
+
+// Enable Android build
+ENABLE_ANDROID:BOOL=OFF
+
+// Include Major.Minor version in SONAME
+VERSIONED_SONAME:BOOL=ON
+
+// Enable IPv6
+USE_IPV6:BOOL=ON
+
+// Enable DTLS
+USE_DTLS:BOOL=ON
+
+// Enable pedantic behavior (fully parse all messages)
+PEDANTIC_STACK:BOOL=OFF
+
+// Link against MySQL client libraries
+USE_MYSQL:BOOL=OFF
+
+// Build recon with SOCI PostgreSQL support
+USE_SOCI_POSTGRESQL:BOOL=OFF
+
+// Build recon with SOCI MySQL support
+USE_SOCI_MYSQL:BOOL=OFF
+
+// Link against PostgreSQL client libraries
+USE_POSTGRESQL:BOOL=OFF
+
+// Link against MaxMind GeoIP libraries
+USE_MAXMIND_GEOIP:BOOL=ON
+
+// Link against radcli RADIUS client library
+RESIP_HAVE_RADCLI:BOOL=OFF
+
+// Link against NetSNMP client libraries
+USE_NETSNMP:BOOL=OFF
+
+// Build repro SIP proxy
+BUILD_REPRO:BOOL=ON
+
+// Build reTurn server
+BUILD_RETURN:BOOL=ON
+
+// Build reflow library
+BUILD_REFLOW:BOOL=ON
+
+// Build rend
+BUILD_REND:BOOL=ON
+
+// Build TFM, requires Netxx and cppunit
+BUILD_TFM:BOOL=ON
+
+// Build Click to call application
+BUILD_CLICKTOCALL:BOOL=OFF
+
+// Build iChat gateway, requires gloox
+BUILD_ICHAT_GW:BOOL=OFF
+
+// Build Telepathy connection manager
+BUILD_TELEPATHY_CM:BOOL=OFF
+
+// Build reCon Conversation Manager library
+BUILD_RECON:BOOL=ON
+
+// Use srtp 1.x instead of current version
+USE_SRTP1:BOOL=OFF
+
+// Build reConServer
+BUILD_RECONSERVER:BOOL=OFF
+
+// recon: Maximum connections on bridge
+DEFAULT_BRIDGE_MAX_IN_OUTPUTS:STRING=20
+
+// Link against sipXtapi
+USE_SIPXTAPI:BOOL=OFF
+
+// Build Kurento client (requires websocketpp)
+USE_KURENTO:BOOL=OFF
+
+// Link against Gstreamer
+USE_GSTREAMER:BOOL=OFF
+
+// Link against LibWebRTC
+USE_LIBWEBRTC:BOOL=OFF
+
+// Attempt to use local audio hardware in unit tests
+RECON_LOCAL_HW_TESTS:BOOL=OFF
+
+// Build P2P, links against S2C and SSL, unfinished
+BUILD_P2P:BOOL=OFF
+
+// Build components requiring Python
+BUILD_PYTHON:BOOL=OFF
+
+// Build manual & unit tests
+BUILD_TESTING:BOOL=ON
+
+// Build components requiring qpid-proton (AMQP)
+BUILD_QPID_PROTON:BOOL=OFF (OFF for Windows, ON for Linux)
+
+// Regenerate the header files containing raw audio samples (requires sox, xxd)
+REGENERATE_MEDIA_SAMPLES:BOOL=OFF (OFF for Windows, ON for Linux)
+
+// Log assertion failures with Syslog
+RESIP_ASSERT_SYSLOG:BOOL=OFF (OFF for Windows, ON for Linux)
+
+// Build DSO plugins
+BUILD_DSO_PLUGINS:BOOL=OFF (OFF for Windows, ON for Linux)
+
+// Android ndkports build: use hardcoded paths to dependencies
+USE_NDKPORTS_HACKS:BOOL=OFF
+
+// Build shared library
+BUILD_SHARED_LIBS:BOOL=OFF (OFF for Windows, ON for Linux)
+
+// Use libraries from contrib folder
+USE_CONTRIB:BOOL=ON (ON for Windows, OFF for Linux)
+
+// Use NuGet package manager
+USE_NUGET:BOOL=ON (ON for Windows, OFF for Linux)
+
+// CXX standard to use
+CMAKE_CXX_STANDARD:STRING=11
+
+// Log repository revision and branch
+ENABLE_LOG_REPOSITORY_DETAILS:BOOL=ON
+```
+
 == Autotools / UNIX build configuration (reSIProcate >= 1.8) ==
 
 Here is a quick summary of how to do some things that were configurable with the legacy build system:
