@@ -8,7 +8,8 @@ An outbound decorator can be set on a DUM userprofile.  This decorator will be i
 *onReadyToSend is only called for established dialogs, so logic to decorate an initial outbound request must be done after the DialogUsageManager::makeXXXX fns.  Outbound decorators are invoked for every message sent out the stack.
 *Outbound decorators are invoked after the transport selector is run, and the Contact and Via headers are populated by the stack.  The application may require this information in order to do it's decoration.
 
-Sample Outbound decorator to update the IP Address in the SdpContents based on the interface used to send the SIP request (from dum/test/basicClient):
+Sample Outbound decorator to update the IP Address in the SdpContents based on the interface used to send the SIP request (from dum/test/basicClientUserAgent.cxx):
+```
  // Used to set the IP Address in outbound SDP to match the IP address choosen by the stack to send the message on
  class SdpMessageDecorator : public MessageDecorator
  {
@@ -36,9 +37,8 @@ Sample Outbound decorator to update the IP Address in the SdpContents based on t
     virtual void rollbackMessage(SipMessage& msg) {}  // Nothing to do
     virtual MessageDecorator* clone() const { return new SdpMessageDecorator; }
  };
- 
- ...
- 
- // Install Sdp Message Decorator
- SharedPtr<MessageDecorator> outboundDecorator(new SdpMessageDecorator);
- mMasterProfile->setOutboundDecorator(outboundDecorator);
+```
+```
+   // Install Sdp Message Decorator
+   mProfile->setOutboundDecorator(std::make_shared<SdpMessageDecorator>());
+```
