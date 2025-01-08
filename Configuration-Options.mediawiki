@@ -108,6 +108,9 @@ DEFAULT_BRIDGE_MAX_IN_OUTPUTS:STRING=20
 // Link against sipXtapi
 USE_SIPXTAPI:BOOL=OFF
 
+// Surface the sipXtapi projects in the Visual Studio GUI (not compatible when building from cmake or ninja)
+SIPXTAPI_PROJS_IN_VS_GUI:BOOL=OFF
+
 // Build Kurento client (requires websocketpp)
 USE_KURENTO:BOOL=OFF
 
