@@ -1,20 +1,13 @@
 ===Setting up the build environment===
-You build directory structure should be setup as follows:
- /resip     <- https://github.com/resiprocate/resiprocate
- /sipXtapi  <- https://github.com/sipXtapi/sipXtapi
+* git clone https://github.com/resiprocate/resiprocate resip
+* Use the build instructions from [https://github.com/resiprocate/resiprocate/blob/master/README.md README.md] file.
+* Make sure you enable the -DUSE_SIPXTAPI=ON when configuring cmake
 
-# Go to directory where you want to create build env.
-# git clone https://github.com/resiprocate/resiprocate resip
-# git clone https://github.com/sipXtapi/sipXtapi.git sipXtapi
-
- Note:  The head revision of both projects are normally kept in sync, so
-        that is the best place to start.  
-
+ 
 ===Building recon on Windows===
-# Ensure the build environment is setup as indicated above.
-# From the resip folder, run:  cmake -DUSE_SIPXTAPI=ON .
-# Open the generated resiprocate.sln Visual Studio solution file.  
-# Build solution.
+* Open the generated resiprocate.sln Visual Studio solution file.  
+* Build solution.
+
 
 ===Running testUA on Windows===
 By default you will be able to run testUA from the VS debugger, but if you decide to run testUA.exe on another machine you will need the following:
