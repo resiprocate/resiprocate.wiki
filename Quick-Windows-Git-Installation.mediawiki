@@ -1,3 +1,4 @@
+NOTE:  These instructions are quite dated now, GIT now installs with Visual Studio.
 
 == Overview ==
 
