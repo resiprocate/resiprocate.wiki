@@ -20,8 +20,12 @@ A typical phone conversation consists of 3 components:
 *1 local participant
 *1 remote participant.
 
-recon currently uses the sipXtapi project as the RTP/codec/mixing library.  It is responsible for processing incoming RTP packets to and from the reflow layer.  The reflow project is then used to send RTP packets to the network.  See the [[Recon Overview#What_is_reflow|What is reflow?]] and [[Recon Overview#What_is_sipXtapi|What is sipXtapi?]] sections for information on these two projects.
-
+====Media Engine Options====
+Recon has a few options available for the underlying RTP/codec/mixing library.  The media engine is responsible for processing incoming RTP packets to and from the reflow layer.  The reflow project is then used to send RTP packets to the network.  See the [[Recon Overview#What_is_reflow|What is reflow?]]
+* sipXtapi: recon's first supported media engine.  Audio handling only.  See [[Recon Overview#What_is_sipXtapi|What is sipXtapi?]] section for more information.
+* Gstreamer: adds support for video and webrtc.  This is an initial implementation and not all recon features are available.  [https://gstreamer.freedesktop.org/].
+* Kurento: adds support for video and webrtc.  This is an initial implementation and not all recon features are available. [https://github.com/Kurento/kurento].
+* LibWebRtc: adds support for video and webrtc.  This is an initial implementation and not all recon features are available. [https://webrtc.org/].
 
 === What is reflow? ===
 The flow manager is a layer that faciltates the flow of media to/from a media based application. 
