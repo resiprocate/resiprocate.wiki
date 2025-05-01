@@ -21,6 +21,9 @@
 * TCP
 * [[TLS]]
 * DTLS
+* WS (WebSocket)
+* WSS (Secure WebSocket)
+* [[Transport Class Layout]]
 * Adding new transports
 Note: Some of this content still needs to be written
 
