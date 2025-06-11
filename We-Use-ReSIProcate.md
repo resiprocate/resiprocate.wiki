@@ -31,7 +31,7 @@ Note:  If you would like to add you Company to this page and you don't currently
 ***
 <img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/SIPeeriorLogo.gif" width="300"/>  [SIPeerior Technologies](http://www.SIPeerior.com)
 ***
-<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/SIPSpectrumLogo.gif" width="300"/>  [SIP Spectrum, Inc.](http://www.sipspectrum.com)
+<img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/SIPSpectrumLogo.png" width="300"/>  [SIP Spectrum, Inc.](http://www.sipspectrum.com)
 ***
 <img src="https://github.com/resiprocate/resiprocate/wiki/images/logos/Header_telio_telecom.gif" width="300"/>  [Telio Telecom](http://www.telio.no)
 ***
