@@ -41,8 +41,8 @@ In order to use a TLS transport you must
                          const Data& privateKeyPassPhrase = Data::Empty,
                          SecurityTypes::SSLType sslType = SecurityTypes::TLSv1);
 
-* For acting as a TLS server - ensure a domain_cert_<domainname>.pem and domain_key_<domainname>.pem exists in the certificate store for the domainname bound to this transport
-* For acting as a TLS client - ensure the proper certificate authority certificates (root_cert_<CA>.pem) exist in the certificate store
+* For acting as a TLS server - ensure a domain_cert_&lt;domainname&gt;.pem and domain_key_&lt;domainname&gt;.pem exists in the certificate store for the domainname bound to this transport
+* For acting as a TLS client - ensure the proper certificate authority certificates (root_cert_&lt;CAname&gt;.pem) exist in the certificate store
 
 
 == Cerificate Types and Naming conventions ==
