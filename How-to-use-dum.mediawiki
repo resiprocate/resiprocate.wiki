@@ -23,3 +23,4 @@ An initial SIP request is created by calling the makeX interfaces on the DUM. It
 *[[DUM Application Timers]]
 *[[DUM Common Errors|Common Errors]]
 *[[DUM Client Outbound Support|Client Outbound Support (RFC 5626)]]
+*[[Digest Authentication SHA256 and SHA512‐256 Support]]
