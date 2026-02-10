@@ -162,3 +162,7 @@ This feature modernizes Digest Authentication in reSIProcate by enabling SHA-bas
 - repro proxy
   - Configure `DigestChallengeAlgorithms`
   - Reset user passwords to activate SHA support
+
+---
+
+_* SIP Spectrum would like acknowledge and thank Lee Dilkie of Mitel for providing a reference implementation for many of the DigestStream and Helper changes needed._
