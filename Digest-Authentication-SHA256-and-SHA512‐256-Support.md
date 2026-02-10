@@ -1,6 +1,6 @@
 # Digest Authentication: SHA-256 and SHA-512-256 Support
 
-In February 2006, **Digest Authentication support for SHA-256 and SHA-512-256** algorithms was added to the reSIProcate stack, in compliance with [**RFC 7616**](https://datatracker.ietf.org/doc/html/rfc7616) and [**RFC 8760**](https://datatracker.ietf.org/doc/html/rfc8760).
+In February 2026, **Digest Authentication support for SHA-256 and SHA-512-256** algorithms was added to the reSIProcate stack, in compliance with [**RFC 7616**](https://datatracker.ietf.org/doc/html/rfc7616) and [**RFC 8760**](https://datatracker.ietf.org/doc/html/rfc8760).
 
 The implementation extends both **DialogUsageManager (DUM)** and the **rePro proxy** to allow modern digest algorithms while maintaining full backward compatibility with MD5.
 
