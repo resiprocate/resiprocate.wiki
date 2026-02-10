@@ -23,6 +23,8 @@ few related protocols.
 
 Add your company's logo to the [[We Use ReSIProcate]] page.
 
+2026-02-10 - SHA256 and SHA512/256 Digest Authentication support added, see [[Digest Authentication SHA256 and SHA512‐256 Support]] for details.
+
 2025-05-14 - 1.13.2 release is now available for download [https://github.com/resiprocate/resiprocate/releases/tag/resiprocate-1.13.2 here].
 
 2025-01-16 - 1.13.1 release is now available for download [https://github.com/resiprocate/resiprocate/releases/tag/resiprocate-1.13.1 here].
