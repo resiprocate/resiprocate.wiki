@@ -68,6 +68,7 @@ repro is distributed under the [http://opensource.org/licenses/vovidapl.php Vovi
 * [[Using reSIProcate and repro for Federated VoIP|Federated VoIP]] based on RFC 5922 (from v1.8 onwards)
 * Configurable and flexible [[ENUM]] dialing automatically finds SIP addresses associated with phone numbers
 * [[Digest Authentication SHA256 and SHA512‐256 Support]]
+* [[REST API Admin Interface]]
 
 === Support ===
 
