@@ -16,6 +16,7 @@ GET /api/v1/acls                  - list ACLs
 GET /api/v1/routes                - list static routes
 GET /api/v1/filters               - list request filters
 GET /api/v1/settings              - current proxy configuration
+GET /api/v1/stackinfo             - SIP stack (transport) info
 GET /api/v1/stats                 - SIP stack statistics
 GET /api/v1/congestion            - congestion manager stats
 GET /api/v1/loglevel              - current log level
@@ -56,6 +57,7 @@ DELETE /api/v1/dnscache              - clears the DNS cache
 ### Actions (POST)
 
 ```
+POST /api/v1/stats/reset             - reset counters in stack statistics
 POST /api/v1/restart                 - restart the proxy (requires CommandPort)
 POST /api/v1/certs/reload            - reload certificates
 POST /api/v1/dnscache/reload         - reload DNS servers (reread resolv.conf)
