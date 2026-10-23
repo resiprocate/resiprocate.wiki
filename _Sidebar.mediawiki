@@ -7,9 +7,8 @@
 ** [https://www.resiprocate.org/bugzilla/ Bug Database]
 * Developers
 ** [[DeveloperQuickstart|Developer Quickstart]]
-** [http://svn.resiprocate.org/dox/ API Docs]
-** [https://travis-ci.org/resiprocate/resiprocate Travis-CI status]
-* Packages
+** [https://resiprocate.github.io/resiprocate/ API Docs]
+* Packages (no longer maintained)
 ** [https://tracker.debian.org/resiprocate Debian]
 ** [https://src.fedoraproject.org/rpms/resiprocate Fedora]
 ** [https://launchpad.net/ubuntu/+source/resiprocate Ubuntu]
