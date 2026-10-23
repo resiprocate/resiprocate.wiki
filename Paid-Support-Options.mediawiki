@@ -6,7 +6,7 @@
 !Contact
 |-
 |Scott Godin
-|Windows, C++, general SIP, WebRTC
+|Windows, Linux, C++, general SIP, WebRTC, STIR/SHAKEN, TURN
 |Canada
 |[http://www.sipspectrum.com/ SIP Spectrum]
 |-
